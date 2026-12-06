@@ -8,5 +8,5 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pytest pyyaml numpy scikit-learn pymupdf pysbd rapidfuzz requests
+      - run: pip install pytest pyyaml numpy scikit-learn pymupdf pysbd rapidfuzz requests fastapi httpx
       - run: pytest -q
