@@ -10,8 +10,8 @@ status and a reason, pass or fail.
   5. title_on_page1 our title (corrected from arXiv) appears on page 1: catches wrong PDFs
 
 Input : data/raw/articles.jsonl, data/raw/manifest.jsonl, data/pdfs/
-Output: reports/validation_report.csv     one row per article
-        reports/validation_summary.md     counts per reason (for the data card)
+Output: reports/corpus/validation_report.csv     one row per article
+        reports/corpus/validation_summary.md     counts per reason (for the data card)
 
 Usage (from the repository root, with PYTHONPATH=scilit/src):
   python -m scilit.corpus.validate
@@ -99,7 +99,7 @@ def main() -> None:
     ap.add_argument("--raw", default="data/raw")
     ap.add_argument("--pdfs", default="data/pdfs")
     ap.add_argument("--models", default="models")
-    ap.add_argument("--reports", default="reports")
+    ap.add_argument("--reports", default="reports/corpus")
     args = ap.parse_args()
     raw, pdf_dir, reports = Path(args.raw), Path(args.pdfs), Path(args.reports)
     reports.mkdir(parents=True, exist_ok=True)

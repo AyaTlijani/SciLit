@@ -3,6 +3,7 @@ Only one weight format per model (safetensors if available) to avoid downloading
 from huggingface_hub import list_repo_files, snapshot_download
 
 MODELS = [
+    "BAAI/bge-m3",                                    # Part 6: multilingual dense search
     "BAAI/bge-reranker-v2-m3",                        # Part 6: cross-encoder reranking
     "BAAI/bge-small-en-v1.5",                         # Part 6: baseline embedding model
     "allenai/scibert_scivocab_uncased",               # Parts 7-8: scientific encoder

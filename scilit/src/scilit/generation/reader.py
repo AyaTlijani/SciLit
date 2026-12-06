@@ -34,6 +34,7 @@ the middle of long inputs poorly (Liu et al., 2023, "Lost in the Middle", one of
 from __future__ import annotations
 
 import json
+import os
 import re
 from functools import lru_cache
 from pathlib import Path
@@ -46,9 +47,19 @@ DOCUMENTS = Path("data/parsed/documents.jsonl")
 OWN_SECTIONS = {"abstract", "introduction", "method", "experiments", "results", "discussion",
                 "conclusion", "limitations", "other"}
 TOP_PASSAGES, MAX_SENTENCES, MAX_ABSTRACT = 3, 30, 10
+TABLES = Path("data/parsed/tables.jsonl")
+USE_TABLES = os.environ.get("SCILIT_TABLES", "0") == "1"       # table rows as evidence (corpus/tables.py)
+MAX_TABLE_ROWS = 4
 CITATION = re.compile(r"\bet al\b|\([^()]*\b(19|20)\d\d[a-z]?\)|\[\d+(?:\s*[,–\-]\s*\d+)*\]")
 
 RELATIONS = ["relevant", "partly relevant", "not relevant"]          # = grades 2 / 1 / 0
+TABLE_ROW = re.compile(r"^t\d+r\d+$")
+TABLE_NOTE = """
+
+The lines whose ID starts with "t" are rows of the paper's results tables ("Table N (caption): cell | cell").
+Their column names:
+{rows}
+A claim may cite a table row; copy its numbers exactly and say what they measure."""
 
 
 def card_schema(ids: list[str]) -> dict:
@@ -144,7 +155,30 @@ def evidence(query: str, doc: dict, searcher, ranker: str = "rerank") -> list[tu
     for cid in rank(query, candidates)[:TOP_PASSAGES] if candidates else []:
         picked += [sid for sid in searcher.chunks[cid]["sentence_ids"] if sid in own]
     picked = sorted(dict.fromkeys(picked), key=order.get)[:MAX_SENTENCES]
-    return [(sid, own[sid][1], own[previous[sid]][1] if previous.get(sid) in own else "") for sid in picked]
+    out = [(sid, own[sid][1], own[previous[sid]][1] if previous.get(sid) in own else "") for sid in picked]
+    return out + (table_rows(query, doc["id"]) if USE_TABLES and ranker != "bm25" else [])
+
+
+@lru_cache(maxsize=1)
+def tables() -> dict:
+    if not TABLES.exists():
+        return {}
+    return {d["paper_id"]: d["tables"] for d in map(json.loads, TABLES.open(encoding="utf-8"))}
+
+
+def table_rows(query: str, paper_id: str, k: int = MAX_TABLE_ROWS) -> list[tuple[str, str, str]]:
+    """The k table rows of a paper that share the most words with the question (caption and header
+    included), as extra evidence [(row id, row text, "Columns: header")]. Rows sharing no word are
+    never added."""
+    q = V.words(query)
+    scored = []
+    for t in tables().get(paper_id, []):
+        head = V.words(f"{t['caption']} {t['header']}")
+        for r in t["rows"]:
+            s = len(q & (head | V.words(r["text"])))
+            if s:
+                scored.append((s, r["id"], r["text"], f"Columns: {t['header']}"))
+    return [(rid, text, ctx) for _, rid, text, ctx in sorted(scored, key=lambda x: -x[0])[:k]]
 
 
 # ------------------------------------------------------------------ the reading card
@@ -157,9 +191,11 @@ def draft_card(query: str, meta: dict, sents: list[tuple[str, str, str]], genera
         q = V.words(query)
         sid, best, _ = max(sents, key=lambda x: len(V.words(x[1]) & q))
         return {"relation": RELATIONS[0] if V.words(best) & q else RELATIONS[2], "claims": [{"text": best, "sources": [sid]}]}
-    return ollama(CARD_PROMPT.format(q=query, title=meta["title"], year=meta["year"],
-                                     sentences="\n".join(f"[{sid}] {t}" for sid, t, _ in sents)),
-                  card_schema([sid for sid, _, _ in sents]), model)
+    prompt = CARD_PROMPT.format(q=query, title=meta["title"], year=meta["year"],
+                                sentences="\n".join(f"[{sid}] {t}" for sid, t, _ in sents))
+    if any(TABLE_ROW.match(sid) for sid, _, _ in sents):
+        prompt += TABLE_NOTE.format(rows="\n".join(f"[{sid}] {c}" for sid, _, c in sents if TABLE_ROW.match(sid)))
+    return ollama(prompt, card_schema([sid for sid, _, _ in sents]), model)
 
 
 def verify_card(meta: dict, sents: list[tuple[str, str, str]], draft: dict, verifier: str | None = None) -> dict:

@@ -1,0 +1,178 @@
+{
+ "scan": {
+  "papers": 1024,
+  "papers_with_abstract_numbers": 428,
+  "abstract_numbers": 1375,
+  "found": 853,
+  "papers_flagged": 184,
+  "sentences_with_numbers": 823,
+  "sentences_flagged": 328
+ },
+ "rule": {
+  "original": {
+   "n": 150,
+   "flagged": 0,
+   "rate": 0.0
+  },
+  "number": {
+   "n": 150,
+   "flagged": 148,
+   "rate": 0.987
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 0,
+   "rate": 0.0
+  },
+  "overall": {
+   "recall": 0.493,
+   "false_alarm": 0.0,
+   "balanced_accuracy": 0.747,
+   "precision": 1.0
+  }
+ },
+ "minicheck": {
+  "original": {
+   "n": 150,
+   "flagged": 106,
+   "rate": 0.707
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 145,
+   "rate": 0.967
+  },
+  "overall": {
+   "recall": 0.983,
+   "false_alarm": 0.707,
+   "balanced_accuracy": 0.638,
+   "precision": 0.736
+  }
+ },
+ "rule_or_minicheck": {
+  "original": {
+   "n": 150,
+   "flagged": 106,
+   "rate": 0.707
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 145,
+   "rate": 0.967
+  },
+  "overall": {
+   "recall": 0.983,
+   "false_alarm": 0.707,
+   "balanced_accuracy": 0.638,
+   "precision": 0.736
+  }
+ },
+ "minicheck_anchored": {
+  "original": {
+   "n": 150,
+   "flagged": 97,
+   "rate": 0.647
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 144,
+   "rate": 0.96
+  },
+  "overall": {
+   "recall": 0.98,
+   "false_alarm": 0.647,
+   "balanced_accuracy": 0.667,
+   "precision": 0.752
+  }
+ },
+ "rule_or_minicheck_anchored": {
+  "original": {
+   "n": 150,
+   "flagged": 97,
+   "rate": 0.647
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 144,
+   "rate": 0.96
+  },
+  "overall": {
+   "recall": 0.98,
+   "false_alarm": 0.647,
+   "balanced_accuracy": 0.667,
+   "precision": 0.752
+  }
+ },
+ "minicheck_focused": {
+  "original": {
+   "n": 150,
+   "flagged": 97,
+   "rate": 0.647
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 143,
+   "rate": 0.953
+  },
+  "overall": {
+   "recall": 0.977,
+   "false_alarm": 0.647,
+   "balanced_accuracy": 0.665,
+   "precision": 0.751
+  }
+ },
+ "rule_or_minicheck_focused": {
+  "original": {
+   "n": 150,
+   "flagged": 97,
+   "rate": 0.647
+  },
+  "number": {
+   "n": 150,
+   "flagged": 150,
+   "rate": 1.0
+  },
+  "direction": {
+   "n": 150,
+   "flagged": 143,
+   "rate": 0.953
+  },
+  "overall": {
+   "recall": 0.977,
+   "false_alarm": 0.647,
+   "balanced_accuracy": 0.665,
+   "precision": 0.751
+  }
+ },
+ "sheet": {
+  "file": "labels/inconsistency/sheet_human.csv",
+  "rows": 40,
+  "categories": "real inconsistency | number only in a table not parsed | computed from body numbers | parsing error | other",
+  "labels_filled": {}
+ }
+}

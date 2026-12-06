@@ -13,7 +13,11 @@ Part 6: query -> ranked papers with their best passage.
                   evaluation and the table; 2 = evidence passages, used by the review)
   5. context    : each kept chunk is returned with its previous and next chunks (small-to-big)
 
-Methods (for the ablation): bm25 | dense | hybrid | hybrid_rerank (default)
+Methods (for the ablation): bm25 | bm25_lex | dense | hybrid | hybrid_rerank (default)
+  multi:    the question + 3 sub-queries written by Qwen, each searched with hybrid_rerank, fused with RRF
+            (retrieval/expand.py; needs Ollama)
+  bm25_lex: the Bronze multilingual search: French / Arabic / Tunisian domain terms translated to English
+            with the lexicon (retrieval/lexicon.py), then BM25
 
 Usage: python -m scilit.retrieval.search "LoRA vs full fine-tuning in low-resource settings"
        python -m scilit.retrieval.search "..." --method bm25 --k 5
@@ -100,19 +104,21 @@ class Searcher:
         best = sorted(range(len(scores)), key=lambda i: -scores[i])[:n]
         return [self.bm25["ids"][i] for i in best if scores[i] > 0]
 
-    def coverage(self, query: str, cid: str) -> float:
+    def coverage(self, query: str, cid: str, unknown: int = 0) -> float:
         """Share of the query's information found in a passage: query words weighted by their BM25
         IDF (rare words count more; a word absent from the corpus gets the highest IDF). Used by the
-        Bronze scope rule: a question whose best passage covers too little of it is out of scope."""
+        Bronze scope rule: a question whose best passage covers too little of it is out of scope.
+        unknown: words of a translated question the lexicon could not translate (Arabic); each counts
+        as a word absent from the corpus."""
         q = set(tokenize(query))
         if not q:
             return 0.0
         idf = self.bm25["bm25"].idf
-        top = max(idf.values())
+        top = self.__dict__.setdefault("_top_idf", max(idf.values()))
         w = {t: idf.get(t, top) for t in q}
         c = self.chunks[cid]
         words = set(tokenize(c["header"] + " " + c["text"]))
-        return sum(w[t] for t in q & words) / sum(w.values())
+        return sum(w[t] for t in q & words) / (sum(w.values()) + top * unknown)
 
     def bm25_rank(self, query: str, ids: list[str]) -> list[str]:
         """Bronze alternative to rerank(): the same passages ordered by BM25 score."""
@@ -142,7 +148,13 @@ class Searcher:
         per_paper=1 -> a ranking of PAPERS (evaluation, comparison table);
         per_paper=2 -> a ranking of EVIDENCE PASSAGES (the review: a paper can bring both its
         method and its result paragraph)."""
-        if method == "bm25":
+        if method == "multi":                        # several searches per question, fused (retrieval/expand.py)
+            from scilit.retrieval.expand import multi_search
+            return multi_search(self, query, k=k)
+        if method == "bm25_lex":                     # Bronze multilingual: lexicon translation, then BM25
+            from scilit.retrieval.lexicon import translate
+            ranked = self.bm25_top(translate(query)["query"])
+        elif method == "bm25":
             ranked = self.bm25_top(query)
         elif method == "dense":
             ranked = self.dense_top(query)
@@ -170,7 +182,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("query")
     ap.add_argument("--k", type=int, default=10)
-    ap.add_argument("--method", default="hybrid_rerank", choices=["bm25", "dense", "hybrid", "hybrid_rerank"])
+    ap.add_argument("--method", default="hybrid_rerank", choices=["bm25", "bm25_lex", "dense", "hybrid", "hybrid_rerank", "multi"])
     args = ap.parse_args()
     for r in Searcher().search(args.query, args.k, args.method):
         print(f"{r['rank']:2}. {r['title'][:90]}\n    [{r['section']}] {r['text'][:160]}...")

@@ -55,7 +55,8 @@ from pathlib import Path
 from scilit.generation import verify as V
 
 RUNS = Path("data/eval_runs")
-VDIR = Path("labels/verify")
+VDIR = Path("labels/verify")                  # the verifier test set and its label sheets
+VWORK = Path("data/annotation/verify")         # working files: instructions, ChatGPT prompts and answers
 SETS = {"test": Path("labels/queries.tsv"), "heldout": Path("labels/heldout.tsv")}
 QRELS = Path("labels/qrels_chatgpt.tsv")
 GRADE = {"relevant": 2, "partly relevant": 1, "not relevant": 0}          # = judge.py grades
@@ -99,8 +100,15 @@ def run(tag: str, qset: str, generator: str, model: str, verifier: str, synthesi
     from scilit.retrieval.search import Searcher
     V.VERIFIER = verifier
     synthesis = synthesis if generator == "llm" else "template"
-    out = start(tag, {"set": qset, "generator": generator, "model": model, "verifier": verifier,
-                      "synthesis": synthesis, "replay_of": None})
+    from scilit.generation.reader import USE_TABLES
+    from scilit.generation.review import SEARCH
+    cfg = {"set": qset, "generator": generator, "model": model, "verifier": verifier, "synthesis": synthesis,
+           "replay_of": None}
+    if SEARCH != "hybrid_rerank":
+        cfg["search"] = SEARCH                       # SCILIT_SEARCH=multi
+    if USE_TABLES:
+        cfg["tables"] = True                         # SCILIT_TABLES=1
+    out = start(tag, cfg)
     searcher = Searcher()
     for q in load_queries(qset):
         if not (out / f"{q['qid']}.json").exists():
@@ -186,6 +194,8 @@ def report() -> None:
             "reader_bin_agree": sum(a == b for a, b in binary) / len(binary) if binary else float("nan"),
             "reader_bin_kappa": kappa([a for a, _ in binary], [b for _, b in binary]) if binary else float("nan"),
             "claims": len(claims), "claims_supported": sum(c["status"] == "supported" for c in claims) / max(len(claims), 1),
+            "table_claims": sum(any(re.match(r"^t\d+r\d+$", x) for x in c["sources"]) for c in claims),
+            "tables": cfg.get("tables", False), "search": cfg.get("search", "hybrid_rerank"),
             "points_per_q": st.mean(len(r.get("plan", [])) for r in runs),
             "sentences_per_q": len(sents) / len(runs),
             "supported": sum(s["status"] == "supported" for s in sents) / max(len(sents), 1),
@@ -204,7 +214,8 @@ def report() -> None:
     md = ["# Review pipeline evaluation (Part 12b)", "",
           f"Relevance labels: {QRELS} (ChatGPT, declared LLM labels; test set only).", "",
           "## Reading and claims", ""] + table(ident[:2] + ["relevant_per_q", "reader_pairs", "reader_agree", "reader_kappa",
-                                                           "reader_bin_agree", "reader_bin_kappa", "claims", "claims_supported"]) + \
+                                                           "reader_bin_agree", "reader_bin_kappa", "claims", "claims_supported",
+                                                           "search", "tables", "table_claims"]) + \
          ["", "## Synthesis", ""] + table(ident + ["points_per_q", "sentences_per_q", "supported", "kept_per_q", "copied_kept", "claims_used", "used_top4", "used_last4",
                                                   "abstained", "thin_evidence", "reading_s", "synthesis_s"])
     Path("reports/review_eval.md").write_text("\n".join(md) + "\n", encoding="utf-8")
@@ -226,7 +237,8 @@ def compare(a: str, b: str, n: int = 10000) -> None:
         boots = rng.choice(d, (n, len(d))).mean(1)
         p = float((boots <= 0).mean()) if d.mean() > 0 else float((boots >= 0).mean())
         md.append(f"| {name} | {x.mean():.3f} | {y.mean():.3f} | {d.mean():+.3f} | {p:.4f} |")
-    out = Path("reports") / f"compare_{a}_vs_{b}.md"
+    out = Path("reports/compare") / f"{a}_vs_{b}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
     print("\n".join(md))
 
@@ -337,7 +349,8 @@ def build_verify_set(source: str, model: str, force: bool) -> None:
             w = csv.writer(f)
             w.writerow(["item", "sources", "sentence", "label", "note"])
             w.writerows([i, " || ".join(it["sources"]), it["text"], "", ""] for i, it in enumerate(items, 1))
-    (VDIR / "HOW_TO_LABEL.txt").write_text(LABEL_HELP + "\n", encoding="utf-8")
+    VWORK.mkdir(parents=True, exist_ok=True)
+    (VWORK / "HOW_TO_LABEL.txt").write_text(LABEL_HELP + "\n", encoding="utf-8")
     real = sum(it["origin"] == "real" for it in items)
     print(f"{len(items)} items ({real} real, {len(items) - real} hard) -> {VDIR}/sheet_A.csv and sheet_B.csv")
 
@@ -370,17 +383,18 @@ def export_chatgpt() -> None:
     Its labels are LLM labels: kept in their own sheet, always reported as such."""
     items = [json.loads(l) for l in (VDIR / "items.jsonl").open(encoding="utf-8")]
     size = -(-len(items) // GPT_PARTS)
+    VWORK.mkdir(parents=True, exist_ok=True)
     for k in range(GPT_PARTS):
         part = items[k * size:(k + 1) * size]
         body = "\n\n".join(f"ITEM {it['item']}\nSOURCES: {' || '.join(it['sources'])}\nSENTENCE: {it['text']}" for it in part)
-        (VDIR / f"chatgpt_part{k + 1}.txt").write_text(GPT_PROMPT + "\n" + body + "\n", encoding="utf-8")
-    print(f"{len(items)} items -> {VDIR}/chatgpt_part1..{GPT_PARTS}.txt. Paste each into ChatGPT, put ALL its "
-          f"answers in {VDIR}/chatgpt_answers.txt, then run: verify-import")
+        (VWORK / f"chatgpt_part{k + 1}.txt").write_text(GPT_PROMPT + "\n" + body + "\n", encoding="utf-8")
+    print(f"{len(items)} items -> {VWORK}/chatgpt_part1..{GPT_PARTS}.txt. Paste each into ChatGPT, put ALL its "
+          f"answers in {VWORK}/chatgpt_answers.txt, then run: verify-import")
 
 
 def import_chatgpt() -> None:
     n = sum(1 for _ in (VDIR / "items.jsonl").open(encoding="utf-8"))
-    found = dict(re.findall(r"(?im)^\W*(?:item\s*)?(\d+)\**\s*[:=.)\-–]\s*\**([SPNC])\b", (VDIR / "chatgpt_answers.txt").read_text(encoding="utf-8")))
+    found = dict(re.findall(r"(?im)^\W*(?:item\s*)?(\d+)\**\s*[:=.)\-–]\s*\**([SPNC])\b", (VWORK / "chatgpt_answers.txt").read_text(encoding="utf-8")))
     with (VDIR / "sheet_chatgpt.csv").open("w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
         w.writerow(["item", "label"])
@@ -392,8 +406,10 @@ def import_chatgpt() -> None:
 
 def rates(gold: list[int], pred: list[int]) -> dict:
     """1 = supported. False acceptance = a not-supported sentence the verifier lets into the review."""
-    tp = sum(g and p for g, p in zip(gold, pred)); fp = sum(not g and p for g, p in zip(gold, pred))
-    fn = sum(g and not p for g, p in zip(gold, pred)); tn = sum(not g and not p for g, p in zip(gold, pred))
+    tp = sum(g and p for g, p in zip(gold, pred))
+    fp = sum(not g and p for g, p in zip(gold, pred))
+    fn = sum(g and not p for g, p in zip(gold, pred))
+    tn = sum(not g and not p for g, p in zip(gold, pred))
     far, frr = fp / max(fp + tn, 1), fn / max(fn + tp, 1)
     return {"n": len(gold), "supported_gold": tp + fn, "false_acceptance": round(far, 3), "false_rejection": round(frr, 3),
             "balanced_accuracy": round(1 - (far + frr) / 2, 3), "precision_supported": round(tp / max(tp + fp, 1), 3),

@@ -40,5 +40,50 @@
     "result": 0.734,
     "other": 0.845
   },
-  "published": "83.1 micro-F1, Cohan et al. 2019, a model that reads the whole abstract at once; ours classifies each sentence alone"
+  "published": "83.1 micro-F1, Cohan et al. 2019, a model that reads the whole abstract at once; ours classifies each sentence alone",
+  "bert_base_mean": 0.7281523316995792,
+  "bert_base_std": 0.010989252279027983,
+  "bert_base_micro_mean": 0.7315712187958884,
+  "bert_base_seeds": {
+    "13": {
+      "dev": 0.5924,
+      "test": 0.7396
+    },
+    "42": {
+      "dev": 0.5755,
+      "test": 0.7133
+    },
+    "2024": {
+      "dev": 0.5951,
+      "test": 0.7315
+    }
+  },
+  "bootstrap_p_scibert_vs_bert_base": 0.092,
+  "scibert_ctx_mean": 0.7944511976728457,
+  "scibert_ctx_std": 0.006787114210685691,
+  "scibert_ctx_micro_mean": 0.808223201174743,
+  "scibert_ctx_micro_std": 0.003548618494447766,
+  "scibert_ctx_seeds": {
+    "13": {
+      "dev": 0.6543,
+      "test": 0.7945
+    },
+    "42": {
+      "dev": 0.628,
+      "test": 0.8027
+    },
+    "2024": {
+      "dev": 0.6221,
+      "test": 0.7861
+    }
+  },
+  "scibert_ctx_saved_seed": 13,
+  "scibert_ctx_per_label": {
+    "background": 0.882,
+    "objective": 0.62,
+    "method": 0.777,
+    "result": 0.799,
+    "other": 0.895
+  },
+  "bootstrap_p_ctx_vs_scibert": 0.001
 }

@@ -49,6 +49,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor
@@ -62,6 +63,7 @@ from scilit.generation.reader import documents, draft_card, evidence, verify_car
 from scilit.generation.table import articles, build_table, to_markdown
 
 K_PAPERS, MAX_WORDS, READ_WORKERS = 8, 40, 4
+SEARCH = os.environ.get("SCILIT_SEARCH", "hybrid_rerank")      # or "multi" (question split into sub-queries)
 
 def plan_schema(claim_ids: list[str]) -> dict:
     """One REQUIRED entry per claim ID: the model must decide about every claim."""
@@ -275,13 +277,14 @@ SYNTHESES = ["plan", "single", "template"]
 SCOPE_FILE = Path("configs/bronze.json")
 
 
-def scope_threshold() -> float:
-    """Bronze scope rule threshold, chosen on the dev set by `bronze_eval tune-scope` (never on test).
-    Not tuned yet -> 0: no question is declared out of scope."""
+def scope_threshold(lang: str = "EN") -> float:
+    """Bronze scope rule threshold for a question's language, chosen on the dev questions by
+    `bronze_eval tune-scope` (never on test). Not tuned yet -> 0: no question is declared out of scope."""
     try:
-        return float(json.loads(SCOPE_FILE.read_text(encoding="utf-8"))["scope_threshold"])
+        t = json.loads(SCOPE_FILE.read_text(encoding="utf-8"))["scope_threshold"]
     except (OSError, KeyError, ValueError):
         return 0.0
+    return float(t.get(lang, t.get("EN", 0.0)) if isinstance(t, dict) else t)
 
 
 def read(query: str, searcher, generator: str = "llm", model: str = MODEL,
@@ -290,12 +293,18 @@ def read(query: str, searcher, generator: str = "llm", model: str = MODEL,
     bronze=True: BM25 search, BM25 ranking of each paper's passages, template reading, quote
     verifier: classical components only, no neural model loaded."""
     t = [time.time()]
-    papers = searcher.search(query, k=K_PAPERS, method="bm25" if bronze else "hybrid_rerank")
-    scope = None
-    if bronze:                    # out of scope: even the best passage covers too little of the question
-        scope = max((searcher.coverage(query, p["chunk_id"]) for p in papers), default=0.0)
-        if scope < scope_threshold():
+    scope, tr = None, None
+    if bronze:
+        from scilit.retrieval.lexicon import translate
+        tr = translate(query)                 # FR / AR / Tunisian domain terms -> English (EN: unchanged)
+        query = tr["query"]
+        papers = searcher.search(query, k=K_PAPERS, method="bm25")
+        # out of scope: even the best passage covers too little of the question
+        scope = max((searcher.coverage(query, p["chunk_id"], len(tr["unknown"])) for p in papers), default=0.0)
+        if scope < scope_threshold(tr["lang"]):
             papers = []
+    else:
+        papers = searcher.search(query, k=K_PAPERS, method=SEARCH)
     docs = documents()
     t.append(time.time())
     metas = [meta(p["paper_id"]) for p in papers]
@@ -305,7 +314,7 @@ def read(query: str, searcher, generator: str = "llm", model: str = MODEL,
     verifier = "quote" if bronze else None
     cards = [{**verify_card(m, e, d, verifier), "evidence": e, "draft": d} for m, e, d in zip(metas, sents, drafts)]
     t.append(time.time())
-    return papers, cards, {"search": round(t[1] - t[0], 1), "reading": round(t[2] - t[1], 1)}, scope
+    return papers, cards, {"search": round(t[1] - t[0], 1), "reading": round(t[2] - t[1], 1)}, (scope, tr)
 
 
 def reverify(card: dict, verifier: str | None = None) -> dict:
@@ -351,18 +360,25 @@ def run_review(query: str, searcher, generator: str = "llm", model: str = MODEL,
     table); its result also carries "trace", every intermediate step, for the demo's debug view."""
     if bronze:
         generator, synthesis = "template", "template"
-    papers, cards, lat, scope = read(query, searcher, generator, model, bronze)
+    papers, cards, lat, (scope, tr) = read(query, searcher, generator, model, bronze)
     t = time.time()
     table = build_table(papers, bronze)
     r = write_review(query, table, cards, "template" if generator == "template" else synthesis, model,
                      "quote" if bronze else None)
     r["generator"], r["mode"] = generator, "bronze" if bronze else "full"
+    if not bronze and not r["abstained"]:
+        from scilit.generation import stance
+        if stance.ENABLED:                  # yes/no question: where each paper stands (verified claims only)
+            r["stance"] = stance.meter(query, r["claims"], model)
     r["latency_s"] = {**lat, "synthesis": round(r["latency_s"]["synthesis"] + time.time() - t, 1)}
     if bronze:
         from scilit.retrieval.build_index import tokenize
-        r["trace"] = {"tokens": tokenize(query), "scope": round(scope, 3), "scope_threshold": scope_threshold(),
+        q = tr["query"]
+        r["trace"] = {"lang": tr["lang"], "translated": q if tr["lang"] != "EN" else None,
+                      "lexicon": [f"{a} -> {b}" for a, b in tr["matches"]], "untranslated": tr["unknown"],
+                      "tokens": tokenize(q), "scope": round(scope, 3), "scope_threshold": scope_threshold(tr["lang"]),
                       "papers": [{"rank": p["rank"], "title": p["title"], "section": p["section"],
-                                  "bm25": round(searcher.bm25_score(query, p["chunk_id"]), 2)} for p in papers],
+                                  "bm25": round(searcher.bm25_score(q, p["chunk_id"]), 2)} for p in papers],
                       "evidence": {c["paper_id"]: len(c["evidence"]) for c in cards}}
     return r
 
@@ -403,7 +419,8 @@ def main() -> None:
     V.VERIFIER = args.verifier
     r = run_review(args.query, Searcher(), args.generator, args.model, args.synthesis, args.bronze)
     slug = re.sub(r"[^a-z0-9]+", "-", V.fold(args.query)).strip("-")[:60] + f"_{r['synthesis']}"
-    out = Path("data/reviews"); out.mkdir(parents=True, exist_ok=True)
+    out = Path("data/reviews")
+    out.mkdir(parents=True, exist_ok=True)
     (out / f"{slug}.json").write_text(json.dumps(r, ensure_ascii=False, indent=1), encoding="utf-8")
     (out / f"{slug}.md").write_text(to_md(r), encoding="utf-8")
     print(f"claims (reading cards): {r['claim_counts']}")

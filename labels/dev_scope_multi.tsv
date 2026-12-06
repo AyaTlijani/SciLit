@@ -1,0 +1,45 @@
+query	lang	in_scope
+Comment la distillation de connaissances transfère-t-elle le savoir d'un grand modèle enseignant vers un petit modèle élève ?	FR	1
+Évaluer la traduction automatique avec BLEU et ses limites	FR	1
+Reconnaissance d'entités nommées avec des champs aléatoires conditionnels	FR	1
+Qu'est-ce qui rend difficile l'identification de paraphrases au niveau de la phrase ?	FR	1
+Attaques par injection de prompt sur les grands modèles de langue	FR	1
+Biais de position dans les modèles de langue à long contexte	FR	1
+Augmentation de données pour la classification de textes à faibles ressources	FR	1
+Comment les couches de mélange d'experts éparses font-elles passer les transformers à l'échelle ?	FR	1
+Mesurer les biais de genre dans les représentations de mots pré-entraînées	FR	1
+Question-réponse sur des articles scientifiques	FR	1
+Décodage par auto-cohérence pour le raisonnement avec les modèles de langue	FR	1
+Segmentation morphologique du texte arabe	FR	1
+كيف ينقل تقطير المعرفة المعرفة من نموذج معلم كبير إلى نموذج طالب صغير؟	AR	1
+تقييم الترجمة الآلية باستخدام BLEU وحدوده	AR	1
+التعرف على الكيانات المسماة باستخدام الحقول العشوائية الشرطية	AR	1
+ما الذي يجعل التعرف على إعادة الصياغة على مستوى الجملة صعباً؟	AR	1
+هجمات حقن الأوامر على النماذج اللغوية الكبيرة	AR	1
+تحيز الموضع في النماذج اللغوية ذات السياق الطويل	AR	1
+زيادة البيانات لتصنيف النصوص منخفضة الموارد	AR	1
+كيف توسّع طبقات خليط الخبراء المتناثرة نماذج المحوّل؟	AR	1
+قياس التحيز الجندري في تمثيلات الكلمات المدربة مسبقاً	AR	1
+الإجابة عن الأسئلة حول الأوراق العلمية	AR	1
+فك الترميز بالاتساق الذاتي للاستدلال مع النماذج اللغوية	AR	1
+التقطيع الصرفي للنصوص العربية	AR	1
+kifech el knowledge distillation t3adi el ma3rfa men teacher model kbir l student sghir?	TN	1
+évaluation mta3 el traduction automatique b BLEU w les limites mte3ha	TN	1
+named entity recognition b conditional random fields kifech ta3mel	TN	1
+3lech el paraphrase identification 3la niveau el jomla s3iba?	TN	1
+el prompt injection attacks 3al LLM kifech ye5dmou	TN	1
+el positional bias fel modèles de langue eli 3andhom contexte twil	TN	1
+data augmentation lel classification mta3 el textes ki el data 9lila	TN	1
+kifech el mixture-of-experts layers ykabrou el transformers	TN	1
+kifech nmesuriw el gender bias fel word representations pré-entraînées	TN	1
+question answering 3al articles scientifiques	TN	1
+self-consistency decoding bech el model ya3mel raisonnement a7sen	TN	1
+segmentation morphologique lel texte el 3arbi	TN	1
+ما هي عاصمة أستراليا؟	AR	0
+كيف أطبخ الكسكسي بطريقة سهلة؟	AR	0
+أفضل هاتف ذكي بسعر رخيص	AR	0
+نتائج مباريات كرة القدم اليوم	AR	0
+Meilleure recette de gâteau au chocolat	FR	0
+Horaires des trains entre Tunis et Sousse	FR	0
+win najem nchri ballon de foot b soum mli7	TN	0
+kifech na3mel el couscous b l7out	TN	0

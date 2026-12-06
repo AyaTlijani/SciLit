@@ -11,9 +11,9 @@ Part 3: turn each accepted PDF into a structured paper.
   5. references  bibliography split into entries, linked to corpus papers (arXiv ID, DOI, title)
   6. citations   "(Hu et al., 2021)", "Hu et al. (2021)", "[3-5]" -> reference entry + citing sentence
 
-Input : data/raw/articles.jsonl, reports/validation_report.csv, data/pdfs/
+Input : data/raw/articles.jsonl, reports/corpus/validation_report.csv, data/pdfs/
 Output: data/parsed/documents.jsonl   one structured paper per line
-        reports/parse_report.md       how well the parsing worked (for the report)
+        reports/corpus/parse_report.md       how well the parsing worked (for the report)
 
 Usage (from the repository root, with PYTHONPATH=scilit/src):
   python -m scilit.corpus.parse_pdf --limit 20
@@ -97,7 +97,7 @@ def page_blocks(page) -> list[dict]:
     mid = page.rect.width / 2
     blocks = [b for b in page.get_text("dict")["blocks"] if b.get("type") == 0]
     def column(b):                                   # full-width blocks (title, wide figure) count as left
-        x0, x1 = b["bbox"][0], b["bbox"][2]
+        x0 = b["bbox"][0]
         return 1 if x0 >= mid - 10 else 0
     return sorted(blocks, key=lambda b: (column(b), b["bbox"][1]))
 
@@ -334,11 +334,12 @@ def main() -> None:
     ap.add_argument("--raw", default="data/raw")
     ap.add_argument("--pdfs", default="data/pdfs")
     ap.add_argument("--out", default="data/parsed")
-    ap.add_argument("--reports", default="reports")
+    ap.add_argument("--reports", default="reports/corpus")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
     raw, pdf_dir, out, reports = Path(args.raw), Path(args.pdfs), Path(args.out), Path(args.reports)
     out.mkdir(parents=True, exist_ok=True)
+    reports.mkdir(parents=True, exist_ok=True)
 
     articles = {json.loads(l)["id"]: json.loads(l)
                 for l in (raw / "articles.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()}

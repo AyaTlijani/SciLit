@@ -1,0 +1,94 @@
+# SciLit - bilingual lexicon of the corpus vocabulary (Bronze query translation, FR / AR / Tunisian -> EN)
+# Built ONLY from configs/themes.yaml: the English side of every row is a word or phrase of a theme name or
+# keyword (tests/test_lexicon.py checks it). It is never derived from the test questions.
+# Columns: en <TAB> fr <TAB> ar <TAB> tn (Tunisian, Latin script / arabizi). Variants separated by |.
+# French is matched without accents; Arabic after light stemming (prefixes al-, wa-, bi-, li-; plural suffixes).
+en	fr	ar	tn
+subword tokenization	tokenisation en sous-mots|segmentation en sous-mots	ترميز الكلمات الفرعية|تقطيع إلى وحدات فرعية
+byte pair encoding	encodage par paires d octets	ترميز أزواج البايت
+low-rank adaptation	adaptation de rang faible|adaptation bas rang	تكييف منخفض الرتبة
+parameter-efficient fine-tuning	fine-tuning efficace en parametres|ajustement efficace en parametres	ضبط دقيق فعال المعاملات
+fine-tuning	fine-tuning|ajustement fin|affinage|reglage fin	ضبط دقيق|الضبط الدقيق	fine tuning|finetuning
+pretrained language model	modele de langue pre-entraine|modeles de langue pre-entraines	نموذج لغوي مدرب مسبقا|النماذج اللغوية المدربة مسبقا
+multilingual language model	modele de langue multilingue|modeles multilingues	نموذج لغوي متعدد اللغات
+masked language model	modele de langue masque|modelisation masquee	نموذج لغوي مقنع
+transformer language model	modele de langue transformer	نموذج لغوي من نوع المحول
+retrieval-augmented generation	generation augmentee par la recherche|generation augmentee par recherche	التوليد المعزز بالاسترجاع
+open-domain question answering	question-reponse en domaine ouvert|questions-reponses en domaine ouvert	الإجابة عن الأسئلة في المجال المفتوح
+question answering	question-reponse|questions-reponses|reponse aux questions	الإجابة عن الأسئلة
+dense retrieval	recherche dense	استرجاع كثيف
+semantic similarity	similarite semantique	تشابه دلالي
+sentence embeddings	plongements de phrases|representations de phrases	تضمينات الجمل
+word embeddings	plongements de mots|plongements lexicaux	تضمينات الكلمات
+distributional semantics	semantique distributionnelle	دلالات توزيعية
+dependency parsing	analyse en dependances|analyse syntaxique en dependances	تحليل التبعية
+part-of-speech tagging	etiquetage morphosyntaxique|etiquetage des parties du discours	وسم أقسام الكلام
+coreference resolution	resolution de la coreference|resolution de coreference	حل الإحالة المرجعية
+syntactic probing	sondage syntaxique	سبر نحوي
+cross-lingual transfer	transfert interlingue|transfert translingue	نقل عبر اللغات
+low-resource languages	langues peu dotees|langues a faibles ressources|faibles ressources	لغات منخفضة الموارد|اللغات قليلة الموارد
+arabic dialects	dialectes arabes|l arabe et ses dialectes	اللهجات العربية
+chain-of-thought	chaine de pensee	سلسلة التفكير	chain of thought
+in-context learning	apprentissage en contexte	التعلم في السياق
+instruction tuning	ajustement par instructions|instruction tuning	ضبط بالتعليمات
+prompting large language models	prompting des grands modeles de langue	توجيه النماذج اللغوية الكبيرة
+hallucination	hallucination|hallucinations	هلوسة|الهلوسة	halousination
+factual consistency	coherence factuelle	الاتساق الواقعي
+fact verification	verification des faits	التحقق من الحقائق
+citation intent classification	classification de l intention des citations|intention des citations	تصنيف نية الاستشهاد
+scientific document representation	representation des documents scientifiques	تمثيل الوثائق العلمية
+behavioral testing	tests comportementaux	اختبارات سلوكية
+text generation evaluation metric	metrique d evaluation de la generation de texte	مقياس تقييم توليد النصوص
+self-attention	auto-attention	الانتباه الذاتي
+attention heads	tetes d attention	رؤوس الانتباه
+long-range attention	attention a longue portee	الانتباه بعيد المدى
+adapter	adaptateur|adaptateurs|modules adaptateurs	مكيف|مكيفات
+tokenizer	tokeniseur|tokeniseurs	مرمز
+tokenization	tokenisation|segmentation	ترميز|تقطيع	tokenizasion
+subword	sous-mots|sous-mot	وحدات فرعية|كلمات فرعية
+word	mot|mots	كلمة|كلمات	kelma|kelmet|klem
+sentence	phrase|phrases	جملة|جمل	jomla|jmal
+language	langue|langues|langage	لغة|لغات|لغوي	lougha|loghat|logha
+languages	langues	لغات	loghat
+model	modele|modeles	نموذج|نماذج
+models	modeles	نماذج
+transformer	transformer|transformeur|transformers	محول|محولات
+attention	attention	انتباه
+embeddings	plongements|plongement	تضمين|تضمينات
+representations	representations|representation	تمثيل|تمثيلات
+retrieval	recherche|recuperation|recherche d information	استرجاع
+generation	generation	توليد
+evaluation	evaluation|evaluer	تقييم
+robustness	robustesse	متانة
+bias	biais	تحيز
+pretraining	pre-entrainement|preentrainement	تدريب مسبق
+pretrained	pre-entraine|pre-entraines|preentraine	مدرب مسبقا
+multilingual	multilingue|multilingues	متعدد اللغات
+arabic	arabe	عربي|عربية	3arbi|arbi
+dialects	dialectes	لهجات
+transfer	transfert	نقل
+parsing	analyse syntaxique	تحليل نحوي
+syntax	syntaxe|structure syntaxique	نحو
+semantic	semantique	دلالي
+similarity	similarite	تشابه
+question	question|questions	سؤال|أسئلة	so2el|as2la
+answering	reponse|reponses	إجابة	jweb
+prompting	prompting|incitation	توجيه
+instruction	instruction|instructions	تعليمات
+learning	apprentissage	تعلم	ta3allom
+contrastive	contrastif|contrastive	تبايني
+classification	classification|classer	تصنيف
+citation	citation|citations	استشهاد|اقتباس
+scientific	scientifique|scientifiques	علمي|علمية
+document	document|documents	وثيقة|مستند
+documents	documents	وثائق|مستندات
+text	texte|textes	نص|نصوص
+analysis	analyse	تحليل
+factual	factuel|factuelle	واقعي
+consistency	coherence	اتساق
+factuality	factualite|veracite	واقعية
+faithfulness	fidelite	أمانة
+verification	verification	تحقق
+encoder-decoder	encodeur-decodeur	مشفر فك تشفير
+vector	vecteur|vectoriel	متجه
+large	grand|grands	كبير|كبيرة	kbir|kbar

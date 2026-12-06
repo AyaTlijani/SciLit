@@ -82,7 +82,8 @@ def grid_for(doc: dict, classify) -> tuple[dict, list]:
         out = []
         for _, s, c in sorted(cands, key=lambda x: x[0]):
             if s["id"] not in used and complete(s["text"]):
-                used.add(s["id"]); out.append(item(s, c))
+                used.add(s["id"])
+                out.append(item(s, c))
             if len(out) == PER_FIELD:
                 break
         return out

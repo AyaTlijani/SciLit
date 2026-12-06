@@ -14,6 +14,7 @@ The one place that talks to the local LLM (Qwen2.5-7B-Instruct, 4-bit, served by
 from __future__ import annotations
 
 import json
+import time
 import os
 
 import requests
@@ -28,15 +29,25 @@ def ollama(prompt: str, schema: dict, model: str = MODEL) -> dict:
             "messages": [{"role": "user", "content": prompt}]}
     if model.startswith("qwen3"):
         body["think"] = False                    # Qwen3: answer directly, no hidden reasoning trace
-    r = requests.post(OLLAMA, json=body, timeout=900)
+    for attempt in range(4):             # 500 while Ollama swaps models in GPU memory: wait and retry
+        r = requests.post(OLLAMA, json=body, timeout=900)
+        if r.status_code < 500 or attempt == 3:
+            break
+        time.sleep(15)
     r.raise_for_status()
     return json.loads(r.json()["message"]["content"])
 
 
 def ollama_text(prompt: str, model: str) -> str:
-    """Plain completion (used by the MiniCheck verifier, which answers "Yes" or "No")."""
-    r = requests.post(OLLAMA.replace("/api/chat", "/api/generate"), json={
-        "model": model, "prompt": prompt, "stream": False,
-        "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 3}}, timeout=300)
+    """Plain completion (used by the MiniCheck verifier, which answers "Yes" or "No").
+    Ollama sometimes answers 500 while it swaps models in GPU memory: wait and retry (same request,
+    temperature 0, so the answer is unchanged)."""
+    for attempt in range(4):
+        r = requests.post(OLLAMA.replace("/api/chat", "/api/generate"), json={
+            "model": model, "prompt": prompt, "stream": False,
+            "options": {"temperature": 0, "num_ctx": 8192, "num_predict": 3}}, timeout=300)
+        if r.status_code < 500 or attempt == 3:
+            break
+        time.sleep(15)
     r.raise_for_status()
     return r.json()["response"]

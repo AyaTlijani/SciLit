@@ -1,6 +1,32 @@
 {
- "scope_threshold": 0.557,
- "chosen_on": "labels\\dev_scope.tsv",
- "dev_balanced_accuracy": 0.917,
- "date": "2026-10-26"
+ "scope_threshold": {
+  "EN": 0.557,
+  "FR": 0.482,
+  "AR": 0.003,
+  "TN": 0.284
+ },
+ "dev": {
+  "EN": {
+   "balanced_accuracy": 0.829,
+   "in": 14,
+   "out": 10
+  },
+  "FR": {
+   "balanced_accuracy": 0.682,
+   "in": 11,
+   "out": 4
+  },
+  "AR": {
+   "balanced_accuracy": 0.958,
+   "in": 12,
+   "out": 4
+  },
+  "TN": {
+   "balanced_accuracy": 0.909,
+   "in": 11,
+   "out": 2
+  }
+ },
+ "chosen_on": "labels/dev_scope.tsv + labels/dev_scope_multi.tsv",
+ "date": "2026-11-07"
 }

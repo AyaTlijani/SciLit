@@ -1,0 +1,65 @@
+{
+ "system": "scibert",
+ "test": 1135,
+ "errors": 288,
+ "error_rate": 0.254,
+ "categories": {
+  "no cue": 156,
+  "misleading cue": 50,
+  "cue ignored": 30,
+  "other cue": 23,
+  "competing cues": 18,
+  "'other' boundary": 11
+ },
+ "confusions": {
+  "background -> method": 50,
+  "method -> result": 46,
+  "background -> result": 31,
+  "method -> background": 28,
+  "method -> objective": 26,
+  "objective -> method": 22,
+  "objective -> background": 21,
+  "result -> method": 21,
+  "background -> objective": 16,
+  "other -> background": 9,
+  "objective -> result": 8,
+  "result -> background": 6,
+  "result -> objective": 2,
+  "method -> other": 1,
+  "other -> result": 1
+ },
+ "by_position": {
+  "first": {
+   "errors": 76,
+   "n": 379,
+   "rate": 0.201
+  },
+  "middle": {
+   "errors": 120,
+   "n": 388,
+   "rate": 0.309
+  },
+  "last": {
+   "errors": 92,
+   "n": 368,
+   "rate": 0.25
+  }
+ },
+ "by_length": {
+  "short (<15 words)": {
+   "errors": 56,
+   "n": 220,
+   "rate": 0.255
+  },
+  "medium": {
+   "errors": 203,
+   "n": 819,
+   "rate": 0.248
+  },
+  "long (>35 words)": {
+   "errors": 29,
+   "n": 96,
+   "rate": 0.302
+  }
+ }
+}

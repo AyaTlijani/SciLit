@@ -1,0 +1,135 @@
+{
+ "retrieval": {
+  "EN": {
+   "Bronze (lexicon + BM25)": {
+    "recall10": 0.652,
+    "mrr": 0.95,
+    "ndcg10": 0.823,
+    "transfer_recall": 1.0
+   },
+   "hybrid_rerank": {
+    "recall10": 0.684,
+    "mrr": 0.928,
+    "ndcg10": 0.827,
+    "transfer_recall": 1.0
+   },
+   "multi-query": {
+    "recall10": 0.651,
+    "mrr": 0.894,
+    "ndcg10": 0.786,
+    "transfer_recall": 1.0
+   }
+  },
+  "FR": {
+   "Bronze (lexicon + BM25)": {
+    "recall10": 0.483,
+    "mrr": 0.756,
+    "ndcg10": 0.581,
+    "transfer_recall": 0.74
+   },
+   "hybrid_rerank": {
+    "recall10": 0.486,
+    "mrr": 0.864,
+    "ndcg10": 0.634,
+    "transfer_recall": 0.71
+   },
+   "multi-query": {
+    "recall10": 0.592,
+    "mrr": 0.928,
+    "ndcg10": 0.737,
+    "transfer_recall": 0.91
+   }
+  },
+  "AR": {
+   "Bronze (lexicon + BM25)": {
+    "recall10": 0.352,
+    "mrr": 0.577,
+    "ndcg10": 0.408,
+    "transfer_recall": 0.54
+   },
+   "hybrid_rerank": {
+    "recall10": 0.415,
+    "mrr": 0.825,
+    "ndcg10": 0.522,
+    "transfer_recall": 0.61
+   },
+   "multi-query": {
+    "recall10": 0.521,
+    "mrr": 0.827,
+    "ndcg10": 0.609,
+    "transfer_recall": 0.8
+   }
+  },
+  "TN": {
+   "Bronze (lexicon + BM25)": {
+    "recall10": 0.469,
+    "mrr": 0.69,
+    "ndcg10": 0.57,
+    "transfer_recall": 0.72
+   },
+   "hybrid_rerank": {
+    "recall10": 0.457,
+    "mrr": 0.796,
+    "ndcg10": 0.57,
+    "transfer_recall": 0.67
+   },
+   "multi-query": {
+    "recall10": 0.56,
+    "mrr": 0.917,
+    "ndcg10": 0.667,
+    "transfer_recall": 0.86
+   }
+  }
+ },
+ "scope_bronze": {
+  "EN": {
+   "n": 30,
+   "answered": 30,
+   "out_n": 30,
+   "out_abstained": 19,
+   "out_by_kind": {
+    "everyday": "14/15",
+    "near_miss": "5/15"
+   },
+   "scope_balanced_accuracy": 0.817,
+   "threshold": 0.557
+  },
+  "FR": {
+   "n": 30,
+   "answered": 12,
+   "out_n": 30,
+   "out_abstained": 30,
+   "out_by_kind": {
+    "everyday": "15/15",
+    "near_miss": "15/15"
+   },
+   "scope_balanced_accuracy": 0.7,
+   "threshold": 0.482
+  },
+  "AR": {
+   "n": 30,
+   "answered": 30,
+   "out_n": 30,
+   "out_abstained": 25,
+   "out_by_kind": {
+    "everyday": "15/15",
+    "near_miss": "10/15"
+   },
+   "scope_balanced_accuracy": 0.917,
+   "threshold": 0.003
+  },
+  "TN": {
+   "n": 30,
+   "answered": 20,
+   "out_n": 30,
+   "out_abstained": 23,
+   "out_by_kind": {
+    "everyday": "14/15",
+    "near_miss": "9/15"
+   },
+   "scope_balanced_accuracy": 0.717,
+   "threshold": 0.284
+  }
+ },
+ "abstention_full": null
+}

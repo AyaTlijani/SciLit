@@ -1,0 +1,302 @@
+{
+ "quartiles": [
+  5.0,
+  40.0,
+  142.0
+ ],
+ "n": {
+  "corpus": 1109,
+  "relevant": 457,
+  "retrieved": 336,
+  "verified": 269,
+  "cited": 222
+ },
+ "median_cites": {
+  "corpus": 40.0,
+  "relevant": 46.0,
+  "retrieved": 61.0,
+  "verified": 57.0,
+  "cited": 60.0
+ },
+ "distributions": {
+  "source": {
+   "corpus": {
+    "seed": 37,
+    "keyword": 919,
+    "snowball": 153
+   },
+   "relevant": {
+    "keyword": 361,
+    "seed": 40,
+    "snowball": 56
+   },
+   "retrieved": {
+    "snowball": 53,
+    "keyword": 251,
+    "seed": 32
+   },
+   "verified": {
+    "keyword": 212,
+    "seed": 27,
+    "snowball": 30
+   },
+   "cited": {
+    "keyword": 173,
+    "seed": 24,
+    "snowball": 25
+   }
+  },
+  "venue": {
+   "corpus": {
+    "ACL Anthology": 366,
+    "none": 159,
+    "speech / vision": 58,
+    "other": 135,
+    "arXiv only": 299,
+    "ML / AI conferences": 57,
+    "IR / web": 35
+   },
+   "relevant": {
+    "speech / vision": 10,
+    "none": 73,
+    "other": 66,
+    "ACL Anthology": 150,
+    "arXiv only": 128,
+    "ML / AI conferences": 22,
+    "IR / web": 8
+   },
+   "retrieved": {
+    "other": 55,
+    "arXiv only": 99,
+    "none": 47,
+    "ACL Anthology": 105,
+    "speech / vision": 7,
+    "ML / AI conferences": 14,
+    "IR / web": 9
+   },
+   "verified": {
+    "arXiv only": 85,
+    "other": 34,
+    "speech / vision": 7,
+    "ACL Anthology": 88,
+    "none": 35,
+    "ML / AI conferences": 11,
+    "IR / web": 9
+   },
+   "cited": {
+    "other": 25,
+    "speech / vision": 6,
+    "ACL Anthology": 72,
+    "arXiv only": 74,
+    "none": 32,
+    "ML / AI conferences": 7,
+    "IR / web": 6
+   }
+  },
+  "year": {
+   "corpus": {
+    "<=2017": 109,
+    "2018-2020": 260,
+    "2021-2022": 264,
+    "2025+": 86,
+    "2023-2024": 390
+   },
+   "relevant": {
+    "2023-2024": 176,
+    "2025+": 33,
+    "2018-2020": 98,
+    "<=2017": 25,
+    "2021-2022": 125
+   },
+   "retrieved": {
+    "2018-2020": 84,
+    "2023-2024": 131,
+    "2025+": 23,
+    "<=2017": 15,
+    "2021-2022": 83
+   },
+   "verified": {
+    "2023-2024": 107,
+    "2025+": 20,
+    "2021-2022": 66,
+    "2018-2020": 64,
+    "<=2017": 12
+   },
+   "cited": {
+    "2023-2024": 86,
+    "2025+": 17,
+    "2018-2020": 57,
+    "2021-2022": 53,
+    "<=2017": 9
+   }
+  },
+  "popularity": {
+   "corpus": {
+    "Q4 (> 142)": 277,
+    "Q1 (<= 5)": 298,
+    "Q2 (5-40]": 258,
+    "Q3 (40-142]": 276
+   },
+   "relevant": {
+    "Q2 (5-40]": 99,
+    "Q1 (<= 5)": 118,
+    "Q4 (> 142)": 122,
+    "Q3 (40-142]": 118
+   },
+   "retrieved": {
+    "Q2 (5-40]": 71,
+    "Q1 (<= 5)": 76,
+    "Q3 (40-142]": 86,
+    "Q4 (> 142)": 103
+   },
+   "verified": {
+    "Q1 (<= 5)": 63,
+    "Q2 (5-40]": 61,
+    "Q3 (40-142]": 67,
+    "Q4 (> 142)": 78
+   },
+   "cited": {
+    "Q1 (<= 5)": 54,
+    "Q2 (5-40]": 46,
+    "Q4 (> 142)": 69,
+    "Q3 (40-142]": 53
+   }
+  }
+ },
+ "chi2": {
+  "source": {
+   "retrieved vs corpus": [
+    42.21,
+    0.0
+   ],
+   "cited vs retrieved": [
+    3.56,
+    0.1685
+   ],
+   "retrieved vs relevant": [
+    4.41,
+    0.1103
+   ]
+  },
+  "venue": {
+   "retrieved vs corpus": [
+    13.2,
+    0.0399
+   ],
+   "cited vs retrieved": [
+    5.75,
+    0.4517
+   ],
+   "retrieved vs relevant": [
+    4.16,
+    0.6546
+   ]
+  },
+  "year": {
+   "retrieved vs corpus": [
+    12.05,
+    0.017
+   ],
+   "cited vs retrieved": [
+    0.4,
+    0.9822
+   ],
+   "retrieved vs relevant": [
+    3.55,
+    0.4702
+   ]
+  },
+  "popularity": {
+   "retrieved vs corpus": [
+    7.32,
+    0.0623
+   ],
+   "cited vs retrieved": [
+    0.57,
+    0.9025
+   ],
+   "retrieved vs relevant": [
+    3.36,
+    0.3398
+   ]
+  }
+ },
+ "selection": {
+  "by_quartile": {
+   "Q1 (<= 5)": {
+    "retrieved": 76,
+    "cited": 54,
+    "p_cited": 0.711,
+    "verified": 63,
+    "p_cited_given_verified": 0.857
+   },
+   "Q2 (5-40]": {
+    "retrieved": 71,
+    "cited": 46,
+    "p_cited": 0.648,
+    "verified": 61,
+    "p_cited_given_verified": 0.754
+   },
+   "Q3 (40-142]": {
+    "retrieved": 86,
+    "cited": 53,
+    "p_cited": 0.616,
+    "verified": 67,
+    "p_cited_given_verified": 0.791
+   },
+   "Q4 (> 142)": {
+    "retrieved": 103,
+    "cited": 69,
+    "p_cited": 0.67,
+    "verified": 78,
+    "p_cited_given_verified": 0.885
+   }
+  },
+  "by_rank": {
+   "ranks 1-4": 0.667,
+   "ranks 5-8": 0.655
+  },
+  "all_retrieved": {
+   "n_cited": 222,
+   "n_not_cited": 114,
+   "median_cites_cited": 60.0,
+   "median_cites_not_cited": 63.5,
+   "U": 12248.5,
+   "p": 0.6308
+  },
+  "verified_only": {
+   "n_cited": 222,
+   "n_not_cited": 47,
+   "median_cites_cited": 60.0,
+   "median_cites_not_cited": 38.0,
+   "U": 5689.5,
+   "p": 0.3297
+  }
+ },
+ "recall_by_popularity": {
+  "Q1 (<= 5)": {
+   "relevant": 118,
+   "retrieved": 50,
+   "recall": 0.424
+  },
+  "Q2 (5-40]": {
+   "relevant": 99,
+   "retrieved": 46,
+   "recall": 0.465
+  },
+  "Q3 (40-142]": {
+   "relevant": 118,
+   "retrieved": 51,
+   "recall": 0.432
+  },
+  "Q4 (> 142)": {
+   "relevant": 122,
+   "retrieved": 69,
+   "recall": 0.566
+  },
+  "_test": {
+   "chi2": 6.16,
+   "p": 0.1041
+  }
+ }
+}

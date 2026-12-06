@@ -38,6 +38,7 @@ ABLATIONS = [("hybrid_rerank (FR)", "structure", "hybrid_rerank", "query_fr"),
              ("bm25, fixed-size chunks", "fixed", "bm25", "query_en"),
              ("bm25, fixed-size chunks + title", "fixed_title", "bm25", "query_en")]
 EXTRA = Path("labels/qrels_chatgpt_extra.tsv")
+WORK = Path("data/annotation/chatgpt")       # working files of the ChatGPT exchange (not labels, not in Git)
 DEPTH = 10
 POOL, QRELS = Path("labels/pool.jsonl"), Path("labels/qrels.tsv")
 
@@ -76,7 +77,8 @@ No other text. Exactly {n} digits.
 
 def export() -> None:
     items = [json.loads(l) for l in POOL.open(encoding="utf-8")]
-    out = Path("labels/chatgpt"); out.mkdir(parents=True, exist_ok=True)
+    out = WORK
+    out.mkdir(parents=True, exist_ok=True)
     for old in out.glob("batch_*.txt"):              # remove files from the earlier batch format
         old.unlink()
     lines = [INSTRUCTIONS.format(n=len(items)), "ITEMS:"]
@@ -90,7 +92,7 @@ def export() -> None:
 
 def import_answers() -> None:
     import re
-    d = Path("labels/chatgpt")
+    d = WORK
     mapping = json.loads((d / "map.json").read_text(encoding="utf-8"))
     digits = re.findall(r"[012]", (d / "answers.txt").read_text(encoding="utf-8"))
     if len(digits) != len(mapping):                  # any shift would mis-assign every later label
@@ -149,7 +151,8 @@ def extend() -> None:
         print(f"{name}: {len(items)} unjudged pairs so far", flush=True)
     items = list(items.values())
     random.Random(0).shuffle(items)
-    out = Path("labels/chatgpt"); out.mkdir(parents=True, exist_ok=True)
+    out = WORK
+    out.mkdir(parents=True, exist_ok=True)
     lines = [INSTRUCTIONS.format(n=len(items)), "ITEMS:"]
     for i, it in enumerate(items, 1):           # always the ENGLISH query: same task as the main pool
         lines.append(f"\n{i}. QUERY: {it['query']}\nTITLE: {it['title']}\nABSTRACT: {it['abstract'][:300]}")
@@ -161,7 +164,7 @@ def extend() -> None:
 
 def import_extra() -> None:
     import re
-    d = Path("labels/chatgpt")
+    d = WORK
     mapping = json.loads((d / "extra_map.json").read_text(encoding="utf-8"))
     digits = re.findall(r"[012]", (d / "extra_answers.txt").read_text(encoding="utf-8"))
     if len(digits) != len(mapping):

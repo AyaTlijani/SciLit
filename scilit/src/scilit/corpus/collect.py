@@ -11,7 +11,7 @@ Reads configs/themes.yaml and builds the list of candidate papers from OpenAlex:
 Outputs:
   data/raw/candidates.jsonl   one paper per line
   data/raw/query_log.jsonl    every request sent to OpenAlex and its result count
-  reports/coverage_report.md  papers per theme, seeds found / missing
+  reports/corpus/coverage_report.md  papers per theme, seeds found / missing
 
 Usage (from the repository root, with PYTHONPATH=scilit/src):
   python -m scilit.corpus.collect                 # all themes
@@ -422,7 +422,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="SciLit Part 0: collect candidate papers")
     ap.add_argument("--themes", default="configs/themes.yaml")
     ap.add_argument("--out", default="data/raw")
-    ap.add_argument("--reports", default="reports")
+    ap.add_argument("--reports", default="reports/corpus")
     ap.add_argument("--only", help="collect a single theme id (quick test)")
     ap.add_argument("--check-seeds", action="store_true", help="verify seed IDs only, collect nothing")
     args = ap.parse_args()

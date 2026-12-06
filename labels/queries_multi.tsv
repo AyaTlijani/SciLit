@@ -1,0 +1,31 @@
+qid	query_ar	query_tn
+q01	كيف يتعامل الترميز إلى كلمات فرعية مثل BPE مع الكلمات النادرة وغير المعروفة؟	kifech el subword tokenization kima BPE ta3mel m3a el kelmet el rare w eli ma3rafhomch?
+q02	المرمزات على مستوى البايت مقابل المرمزات الفرعية للنماذج اللغوية متعددة اللغات	byte-level tokenizers wala subword tokenizers 3al les modèles multilingues
+q03	التحليل النحوي للتبعية باستخدام الشبكات العصبية مع الانتباه ثنائي التآلف	dependency parsing neuronal b biaffine attention
+q04	هل تُرمّز النماذج اللغوية المدربة مسبقاً البنية النحوية؟	el modèles de langue pré-entraînés y3arfou el structure syntaxique wala le?
+q05	مقارنة بين تضمينات الكلمات word2vec وGloVe وfastText	9arn bin el word embeddings mta3 word2vec, GloVe w fastText
+q06	كيف تحسّن التضمينات المعتمدة على الكلمات الفرعية التمثيلات للغات الغنية صرفياً؟	kifech el embeddings eli mabniyin 3al subwords y7asnou el représentation mta3 el loghat el riches morphologiquement?
+q07	التعلم التبايني لتضمينات الجمل	contrastive learning lel sentence embeddings
+q08	الاسترجاع الكثيف مقابل BM25 للإجابة عن الأسئلة في المجال المفتوح	dense retrieval wala BM25 lel question answering open-domain?
+q09	ماذا تتعلم رؤوس الانتباه في نماذج المحوّل؟	chnowa yet3almou el attention heads fel modèles transformer?
+q10	هل أوزان الانتباه تفسير أمين لتنبؤات النموذج؟	el poids mta3 el attention ynajmou yfasrou les prédictions mta3 el model b amana?
+q11	آليات انتباه فعالة للوثائق الطويلة	mécanismes d'attention efficaces lel documents el twal
+q12	النمذجة اللغوية المقنّعة مقابل التدريب المسبق الانحداري الذاتي	masked language modeling wala pré-entraînement autorégressif
+q13	مشاكل الاستقرار عند الضبط الدقيق لـ BERT على مجموعات بيانات صغيرة	machakel mta3 stabilité ki na3mlou fine-tuning l BERT 3la datasets s4ar
+q14	LoRA مقابل الضبط الدقيق الكامل في الظروف منخفضة الموارد	LoRA wala full fine-tuning ki el data 9lila (low-resource)
+q15	وحدات المكيّفات للتعلم بالنقل الفعال من حيث المعاملات	les adaptateurs pour un transfert learning efficace fel paramètres
+q16	الضبط الدقيق للنماذج اللغوية الكبيرة المكمّمة على وحدة معالجة رسومية واحدة	kifech na3mel fine-tuning l LLM quantifié 3la GPU wa7ed
+q17	هل يحسّن التوجيه بسلسلة التفكير الاستدلال في النماذج اللغوية الكبيرة؟	el chain-of-thought prompting y7assen el raisonnement mta3 el grands modèles de langue?
+q18	الضبط بالتعليمات من أجل التعميم دون أمثلة	instruction tuning bech el model ya3mel généralisation zero-shot
+q19	لماذا تنجح الأمثلة التوضيحية في التعلم في السياق؟	3lech el démonstrations fel in-context learning ye5dmou?
+q20	كيف يقلل التوليد المعزز بالاسترجاع من الهلوسة؟	kifech el retrieval-augmented generation tna9as mel hallucination?
+q21	كيف تستخدم النماذج اللغوية السياقات الطويلة المسترجعة؟	kifech el modèles de langue yesta3mlou el contextes twal eli jebouhom bel retrieval?
+q22	طرق كشف هلوسة النماذج اللغوية الكبيرة دون موارد خارجية	kifech nlawej 3al hallucinations mta3 el LLM bla ressources externes
+q23	تقييم الاتساق الواقعي للملخصات المولّدة	évaluation mta3 el cohérence factuelle mta3 el résumés générés
+q24	معايير قياس صدق النماذج اللغوية	benchmarks bech na3rfou 9adech el modèles de langue y9oulou el s7i7
+q25	النماذج اللغوية المدربة مسبقاً للغة العربية ولهجاتها	modèles de langue pré-entraînés lel 3arbi w el lahjet mte3ou
+q26	النقل عبر اللغات إلى اللغات منخفضة الموارد باستخدام نماذج متعددة اللغات	cross-lingual transfer lel loghat el faibles ressources b modèles multilingues
+q27	تصنيف نية الاستشهادات في الأوراق العلمية	kifech nclassifiw l'intention mta3 el citations fel articles scientifiques
+q28	نماذج لغوية مدربة مسبقاً على نصوص علمية	modèles de langue pré-entraînés 3la textes scientifiques
+q29	الاختبارات السلوكية لنماذج معالجة اللغة الطبيعية أبعد من الدقة	tests comportementaux mta3 el modèles NLP mouch ken el accuracy
+q30	متانة نماذج معالجة اللغة الطبيعية أمام الاضطرابات العدائية	robustesse mta3 el modèles NLP 9oddem el perturbations adverses

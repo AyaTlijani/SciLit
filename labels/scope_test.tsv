@@ -1,0 +1,31 @@
+sid	kind	query_en	query_fr	query_ar	query_tn
+o01	everyday	What time does the bank open on Saturday?	À quelle heure la banque ouvre-t-elle le samedi ?	في أي ساعة يفتح البنك يوم السبت؟	waktech yet7al el bank nhar essebt?
+o02	everyday	How do I remove a coffee stain from a carpet?	Comment enlever une tache de café sur un tapis ?	كيف أزيل بقعة القهوة من السجاد؟	kifech nna7i tache mta3 9ahwa mel zarbiya?
+o03	everyday	Who painted the Mona Lisa?	Qui a peint la Joconde ?	من رسم الموناليزا؟	chkoun rsem el Joconde?
+o04	everyday	Best beaches to visit in Djerba in summer	Les meilleures plages à visiter à Djerba en été	أفضل الشواطئ لزيارتها في جربة صيفاً	a7sen les plages bech nzourhom f Jerba fes-sif
+o05	everyday	How long should I boil an egg?	Combien de temps faut-il faire cuire un œuf ?	كم من الوقت يجب أن أسلق البيضة؟	9adech mel wa9t lazem netteyeb 3adhma?
+o06	everyday	Which team won the Africa Cup of Nations in 2019?	Quelle équipe a gagné la Coupe d'Afrique des nations en 2019 ?	أي فريق فاز بكأس الأمم الأفريقية سنة 2019؟	ama équipe rb7et el CAN 2019?
+o07	everyday	How to grow tomatoes on a balcony	Comment faire pousser des tomates sur un balcon	كيف أزرع الطماطم في الشرفة	kifech nzra3 tmatem fel balcon
+o08	everyday	What is the exchange rate between the dinar and the euro?	Quel est le taux de change entre le dinar et l'euro ?	ما هو سعر صرف الدينار مقابل اليورو؟	9adech el dinar m9abel el euro lyoum?
+o09	everyday	How do I change a flat tyre?	Comment changer un pneu crevé ?	كيف أغير إطار السيارة المثقوب؟	kifech nbadel el pneu ki ykoun crevé?
+o10	everyday	Recommend a good novel to read on holiday	Conseille-moi un bon roman à lire en vacances	انصحني برواية جيدة أقرأها في العطلة	3tini roman behi na9rah fel vacances
+o11	everyday	When is the next solar eclipse?	Quand aura lieu la prochaine éclipse solaire ?	متى سيحدث كسوف الشمس القادم؟	waktech el éclipse mta3 echams ejjeya?
+o12	everyday	How do I teach a puppy to sit?	Comment apprendre à un chiot à s'asseoir ?	كيف أعلّم جرواً أن يجلس؟	kifech n3alem kalb sghir yo93od?
+o13	everyday	What are the opening hours of the Bardo Museum?	Quels sont les horaires d'ouverture du musée du Bardo ?	ما هي مواعيد فتح متحف باردو؟	chnouma les horaires mta3 musée el Bardo?
+o14	everyday	How do I unlock my phone if I forgot the PIN?	Comment débloquer mon téléphone si j'ai oublié le code PIN ?	كيف أفتح هاتفي إذا نسيت الرمز السري؟	kifech n7el telifouni ki nsit el code PIN?
+o15	everyday	Easy recipe for lablabi	Recette facile du lablabi	وصفة سهلة للبلابي	recette sahla mta3 lablabi
+o16	near_miss	Convolutional neural networks for medical image segmentation	Réseaux de neurones convolutifs pour la segmentation d'images médicales	الشبكات العصبية الالتفافية لتقطيع الصور الطبية	convolutional neural networks lel segmentation mta3 les images médicales
+o17	near_miss	Protein structure prediction with deep learning	Prédiction de la structure des protéines par apprentissage profond	التنبؤ ببنية البروتينات بالتعلم العميق	prédiction mta3 structure les protéines b deep learning
+o18	near_miss	Reinforcement learning for robot locomotion	Apprentissage par renforcement pour la locomotion des robots	التعلم المعزز لحركة الروبوتات	reinforcement learning bech robot yemchi
+o19	near_miss	Graph neural networks for predicting molecular properties	Réseaux de neurones sur graphes pour prédire les propriétés des molécules	الشبكات العصبية البيانية للتنبؤ بخصائص الجزيئات	graph neural networks bech npredictiw propriétés mta3 les molécules
+o20	near_miss	Object detection for autonomous driving with LiDAR	Détection d'objets pour la conduite autonome avec un LiDAR	كشف الأجسام في القيادة الذاتية باستخدام الليدار	détection d'objets fel karhba autonome b LiDAR
+o21	near_miss	Forecasting stock prices with time-series models	Prévision des cours de la bourse avec des modèles de séries temporelles	التنبؤ بأسعار الأسهم بنماذج السلاسل الزمنية	prévision mta3 as3ar el bourse b time series
+o22	near_miss	Generative adversarial networks for image super-resolution	Réseaux antagonistes génératifs pour la super-résolution d'images	الشبكات التوليدية التنافسية لتحسين دقة الصور	GANs bech n7asnou résolution mta3 tsawer
+o23	near_miss	Federated learning on medical images across hospitals	Apprentissage fédéré sur des images médicales entre hôpitaux	التعلم الفيدرالي على الصور الطبية بين المستشفيات	federated learning 3al tsawer médicales bin les hôpitaux
+o24	near_miss	Quantum error correction codes	Codes de correction d'erreurs quantiques	رموز تصحيح الأخطاء الكمومية	codes correction d'erreurs quantiques kifech ye5dmou
+o25	near_miss	Climate modelling and numerical weather prediction	Modélisation du climat et prévision numérique du temps	نمذجة المناخ والتنبؤ العددي بالطقس	modélisation mta3 el climat w prévision météo numérique
+o26	near_miss	Path planning for drones in cluttered environments	Planification de trajectoire pour des drones dans des environnements encombrés	تخطيط مسارات الطائرات المسيّرة في البيئات المزدحمة	path planning lel drones fi blayes m3abyin
+o27	near_miss	Anomaly detection in network traffic for intrusion detection	Détection d'anomalies dans le trafic réseau pour la détection d'intrusions	كشف الشذوذ في حركة الشبكة لاكتشاف الاختراقات	détection d'anomalies fel trafic réseau lel intrusions
+o28	near_miss	Point cloud classification of 3D shapes	Classification de nuages de points pour les formes 3D	تصنيف السحب النقطية للأشكال ثلاثية الأبعاد	classification mta3 point clouds lel formes 3D
+o29	near_miss	Gene expression analysis with single-cell RNA sequencing	Analyse de l'expression des gènes par séquençage ARN de cellules uniques	تحليل التعبير الجيني بتسلسل الحمض النووي الريبي للخلايا المفردة	analyse expression des gènes b single-cell RNA sequencing
+o30	near_miss	Speed of sorting algorithms such as quicksort and mergesort	Vitesse des algorithmes de tri comme le tri rapide et le tri fusion	سرعة خوارزميات الترتيب مثل الترتيب السريع والترتيب بالدمج	chkoun asra3 quicksort wala mergesort?

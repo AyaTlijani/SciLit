@@ -1,0 +1,31 @@
+qid	paraphrase_en
+q01	How do subword methods like byte pair encoding deal with rare or out-of-vocabulary words?
+q02	Comparing byte-level and subword tokenization in multilingual language models
+q03	Dependency parsers based on neural networks with biaffine scoring
+q04	Is syntactic structure captured in the representations of pretrained language models?
+q05	How do word2vec, GloVe and fastText embeddings compare?
+q06	Do character n-gram embeddings give better word representations for morphologically complex languages?
+q07	Learning sentence embeddings with contrastive objectives
+q08	Is dense passage retrieval better than BM25 for open-domain QA?
+q09	Which linguistic functions do individual attention heads of transformers capture?
+q10	Can attention weights be trusted as explanations of a model's predictions?
+q11	Efficient transformer attention for processing long documents
+q12	Comparing masked language model pretraining with autoregressive language modeling
+q13	Why is BERT fine-tuning unstable on small training sets?
+q14	Low-rank adaptation compared with full fine-tuning when data is scarce
+q15	Parameter-efficient transfer learning with adapter layers
+q16	Fine-tuning a quantized LLM on one GPU
+q17	Does step-by-step chain-of-thought prompting help large language models reason?
+q18	Instruction fine-tuning to generalize to unseen tasks zero-shot
+q19	What makes in-context demonstrations effective for large language models?
+q20	Can retrieval augmentation reduce hallucinations in text generation?
+q21	How well do language models exploit long contexts of retrieved documents?
+q22	Detecting hallucinated content in LLM outputs without using external knowledge
+q23	Measuring whether generated summaries are factually consistent with their source
+q24	Benchmarks that evaluate how truthful language models are
+q25	Pretrained models for Modern Standard Arabic and dialectal Arabic
+q26	Transferring multilingual models across languages to low-resource languages
+q27	Classification of citation intent in scientific articles
+q28	Pretrained language models for scientific documents
+q29	Testing NLP models behaviorally beyond accuracy metrics
+q30	How robust are NLP models to adversarial examples?

@@ -17,7 +17,6 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import numpy as np
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import f1_score
@@ -30,11 +29,14 @@ NAMES = ["method", "background", "result"]          # SciCite label order on the
 
 def load(split: str) -> tuple[list[str], list[str]]:
     import pandas as pd
-    cache = Path("data/external/scicite"); cache.mkdir(parents=True, exist_ok=True)
+    cache = Path("data/external/scicite")
+    cache.mkdir(parents=True, exist_ok=True)
     f = cache / f"{split}.parquet"
     if not f.exists():
         import requests
-        r = requests.get(PARQUET.format(split), timeout=120); r.raise_for_status(); f.write_bytes(r.content)
+        r = requests.get(PARQUET.format(split), timeout=120)
+        r.raise_for_status()
+        f.write_bytes(r.content)
     df = pd.read_parquet(f)
     return df["string"].str.strip().tolist(), [NAMES[i] for i in df["label"]]
 

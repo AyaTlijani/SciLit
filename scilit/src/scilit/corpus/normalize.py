@@ -5,7 +5,7 @@ Part 1 steps 2-4: metadata correction, deduplication, licence record.
 Input : data/raw/candidates.jsonl  (from collect.py; OpenAlex metadata)
 Output: data/raw/articles.jsonl    clean corpus, one paper per line, stable UUID per paper
         data/raw/dedup_log.jsonl   every merge and the rule that fired
-        reports/data_quality.md    how much OpenAlex metadata disagreed with arXiv, duplicates, licences
+        reports/corpus/data_quality.md    how much OpenAlex metadata disagreed with arXiv, duplicates, licences
 
 Design:
   - Identity = identifiers (DOI, arXiv ID), never titles alone.
@@ -195,7 +195,7 @@ def write_report(path: Path, n_in: int, articles: list[dict], mismatches: list[d
 def main() -> None:
     ap = argparse.ArgumentParser(description="SciLit Part 1: correct, deduplicate, record licences")
     ap.add_argument("--raw", default="data/raw")
-    ap.add_argument("--reports", default="reports")
+    ap.add_argument("--reports", default="reports/corpus")
     args = ap.parse_args()
     raw, reports = Path(args.raw), Path(args.reports)
     reports.mkdir(parents=True, exist_ok=True)

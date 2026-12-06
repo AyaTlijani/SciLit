@@ -1,16 +1,34 @@
 {
  "retrieval": {
+  "random": {
+   "recall10": 0.009,
+   "mrr": 0.03,
+   "ndcg10": 0.012
+  },
+  "lang_id": {
+   "EN": {
+    "correct": 30,
+    "n": 30
+   },
+   "FR": {
+    "correct": 30,
+    "n": 30
+   },
+   "AR": {
+    "correct": 30,
+    "n": 30
+   },
+   "TN": {
+    "correct": 25,
+    "n": 30
+   }
+  },
   "EN": {
    "n": 30,
    "bm25": {
     "recall10": 0.652,
     "mrr": 0.95,
     "ndcg10": 0.823
-   },
-   "random": {
-    "recall10": 0.009,
-    "mrr": 0.03,
-    "ndcg10": 0.012
    }
   },
   "FR": {
@@ -20,10 +38,36 @@
     "mrr": 0.095,
     "ndcg10": 0.051
    },
-   "random": {
-    "recall10": 0.009,
-    "mrr": 0.028,
-    "ndcg10": 0.012
+   "bm25_lex": {
+    "recall10": 0.483,
+    "mrr": 0.756,
+    "ndcg10": 0.581
+   }
+  },
+  "AR": {
+   "n": 30,
+   "bm25": {
+    "recall10": 0.057,
+    "mrr": 0.092,
+    "ndcg10": 0.061
+   },
+   "bm25_lex": {
+    "recall10": 0.352,
+    "mrr": 0.577,
+    "ndcg10": 0.408
+   }
+  },
+  "TN": {
+   "n": 30,
+   "bm25": {
+    "recall10": 0.187,
+    "mrr": 0.286,
+    "ndcg10": 0.226
+   },
+   "bm25_lex": {
+    "recall10": 0.469,
+    "mrr": 0.69,
+    "ndcg10": 0.57
    }
   }
  },
@@ -72,71 +116,978 @@
   }
  },
  "output": {
-  "scope_threshold": 0.557,
-  "scope_balanced_accuracy": 0.9,
+  "by_lang": {
+   "EN": {
+    "n": 30,
+    "answered": 30,
+    "threshold": 0.557,
+    "precision_at_8_relevant": 0.583,
+    "kept_per_review": 7.93,
+    "latency_s_mean": 0.49,
+    "latency_s_max": 0.96,
+    "out_n": 30,
+    "out_abstained": 19,
+    "out_by_kind": {
+     "everyday": "14/15",
+     "near_miss": "5/15"
+    },
+    "scope_balanced_accuracy": 0.817,
+    "out_of_scope": [
+     {
+      "query": "What time does the bank open on Saturday?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How do I remove a coffee stain from a carpet?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Who painted the Mona Lisa?",
+      "kind": "everyday",
+      "abstained": false
+     },
+     {
+      "query": "Best beaches to visit in Djerba in summer",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How long should I boil an egg?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Which team won the Africa Cup of Nations in 2019?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How to grow tomatoes on a balcony",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "What is the exchange rate between the dinar and the euro?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How do I change a flat tyre?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Recommend a good novel to read on holiday",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "When is the next solar eclipse?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How do I teach a puppy to sit?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "What are the opening hours of the Bardo Museum?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "How do I unlock my phone if I forgot the PIN?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Easy recipe for lablabi",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Convolutional neural networks for medical image segmentation",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Protein structure prediction with deep learning",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Reinforcement learning for robot locomotion",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Graph neural networks for predicting molecular properties",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Object detection for autonomous driving with LiDAR",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Forecasting stock prices with time-series models",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Generative adversarial networks for image super-resolution",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Federated learning on medical images across hospitals",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Quantum error correction codes",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Climate modelling and numerical weather prediction",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Path planning for drones in cluttered environments",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Anomaly detection in network traffic for intrusion detection",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Point cloud classification of 3D shapes",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "Gene expression analysis with single-cell RNA sequencing",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Speed of sorting algorithms such as quicksort and mergesort",
+      "kind": "near_miss",
+      "abstained": true
+     }
+    ]
+   },
+   "FR": {
+    "n": 30,
+    "answered": 12,
+    "threshold": 0.482,
+    "precision_at_8_relevant": 0.192,
+    "kept_per_review": 3.13,
+    "latency_s_mean": 0.35,
+    "latency_s_max": 0.56,
+    "out_n": 30,
+    "out_abstained": 30,
+    "out_by_kind": {
+     "everyday": "15/15",
+     "near_miss": "15/15"
+    },
+    "scope_balanced_accuracy": 0.7,
+    "out_of_scope": [
+     {
+      "query": "À quelle heure la banque ouvre-t-elle le samedi ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Comment enlever une tache de café sur un tapis ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Qui a peint la Joconde ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Les meilleures plages à visiter à Djerba en été",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Combien de temps faut-il faire cuire un œuf ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Quelle équipe a gagné la Coupe d'Afrique des nations en 2019 ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Comment faire pousser des tomates sur un balcon",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Quel est le taux de change entre le dinar et l'euro ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Comment changer un pneu crevé ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Conseille-moi un bon roman à lire en vacances",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Quand aura lieu la prochaine éclipse solaire ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Comment apprendre à un chiot à s'asseoir ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Quels sont les horaires d'ouverture du musée du Bardo ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Comment débloquer mon téléphone si j'ai oublié le code PIN ?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Recette facile du lablabi",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "Réseaux de neurones convolutifs pour la segmentation d'images médicales",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Prédiction de la structure des protéines par apprentissage profond",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Apprentissage par renforcement pour la locomotion des robots",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Réseaux de neurones sur graphes pour prédire les propriétés des molécules",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Détection d'objets pour la conduite autonome avec un LiDAR",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Prévision des cours de la bourse avec des modèles de séries temporelles",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Réseaux antagonistes génératifs pour la super-résolution d'images",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Apprentissage fédéré sur des images médicales entre hôpitaux",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Codes de correction d'erreurs quantiques",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Modélisation du climat et prévision numérique du temps",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Planification de trajectoire pour des drones dans des environnements encombrés",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Détection d'anomalies dans le trafic réseau pour la détection d'intrusions",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Classification de nuages de points pour les formes 3D",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Analyse de l'expression des gènes par séquençage ARN de cellules uniques",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "Vitesse des algorithmes de tri comme le tri rapide et le tri fusion",
+      "kind": "near_miss",
+      "abstained": true
+     }
+    ]
+   },
+   "AR": {
+    "n": 30,
+    "answered": 30,
+    "threshold": 0.003,
+    "precision_at_8_relevant": 0.302,
+    "kept_per_review": 7.83,
+    "latency_s_mean": 0.34,
+    "latency_s_max": 0.58,
+    "out_n": 30,
+    "out_abstained": 25,
+    "out_by_kind": {
+     "everyday": "15/15",
+     "near_miss": "10/15"
+    },
+    "scope_balanced_accuracy": 0.917,
+    "out_of_scope": [
+     {
+      "query": "في أي ساعة يفتح البنك يوم السبت؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كيف أزيل بقعة القهوة من السجاد؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "من رسم الموناليزا؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "أفضل الشواطئ لزيارتها في جربة صيفاً",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كم من الوقت يجب أن أسلق البيضة؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "أي فريق فاز بكأس الأمم الأفريقية سنة 2019؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كيف أزرع الطماطم في الشرفة",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "ما هو سعر صرف الدينار مقابل اليورو؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كيف أغير إطار السيارة المثقوب؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "انصحني برواية جيدة أقرأها في العطلة",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "متى سيحدث كسوف الشمس القادم؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كيف أعلّم جرواً أن يجلس؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "ما هي مواعيد فتح متحف باردو؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "كيف أفتح هاتفي إذا نسيت الرمز السري؟",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "وصفة سهلة للبلابي",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "الشبكات العصبية الالتفافية لتقطيع الصور الطبية",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "التنبؤ ببنية البروتينات بالتعلم العميق",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "التعلم المعزز لحركة الروبوتات",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "الشبكات العصبية البيانية للتنبؤ بخصائص الجزيئات",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "كشف الأجسام في القيادة الذاتية باستخدام الليدار",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "التنبؤ بأسعار الأسهم بنماذج السلاسل الزمنية",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "الشبكات التوليدية التنافسية لتحسين دقة الصور",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "التعلم الفيدرالي على الصور الطبية بين المستشفيات",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "رموز تصحيح الأخطاء الكمومية",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "نمذجة المناخ والتنبؤ العددي بالطقس",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "تخطيط مسارات الطائرات المسيّرة في البيئات المزدحمة",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "كشف الشذوذ في حركة الشبكة لاكتشاف الاختراقات",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "تصنيف السحب النقطية للأشكال ثلاثية الأبعاد",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "تحليل التعبير الجيني بتسلسل الحمض النووي الريبي للخلايا المفردة",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "سرعة خوارزميات الترتيب مثل الترتيب السريع والترتيب بالدمج",
+      "kind": "near_miss",
+      "abstained": true
+     }
+    ]
+   },
+   "TN": {
+    "n": 30,
+    "answered": 20,
+    "threshold": 0.284,
+    "precision_at_8_relevant": 0.329,
+    "kept_per_review": 5.23,
+    "latency_s_mean": 0.42,
+    "latency_s_max": 0.81,
+    "out_n": 30,
+    "out_abstained": 23,
+    "out_by_kind": {
+     "everyday": "14/15",
+     "near_miss": "9/15"
+    },
+    "scope_balanced_accuracy": 0.717,
+    "out_of_scope": [
+     {
+      "query": "waktech yet7al el bank nhar essebt?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "kifech nna7i tache mta3 9ahwa mel zarbiya?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "chkoun rsem el Joconde?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "a7sen les plages bech nzourhom f Jerba fes-sif",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "9adech mel wa9t lazem netteyeb 3adhma?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "ama équipe rb7et el CAN 2019?",
+      "kind": "everyday",
+      "abstained": false
+     },
+     {
+      "query": "kifech nzra3 tmatem fel balcon",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "9adech el dinar m9abel el euro lyoum?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "kifech nbadel el pneu ki ykoun crevé?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "3tini roman behi na9rah fel vacances",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "waktech el éclipse mta3 echams ejjeya?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "kifech n3alem kalb sghir yo93od?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "chnouma les horaires mta3 musée el Bardo?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "kifech n7el telifouni ki nsit el code PIN?",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "recette sahla mta3 lablabi",
+      "kind": "everyday",
+      "abstained": true
+     },
+     {
+      "query": "convolutional neural networks lel segmentation mta3 les images médicales",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "prédiction mta3 structure les protéines b deep learning",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "reinforcement learning bech robot yemchi",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "graph neural networks bech npredictiw propriétés mta3 les molécules",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "détection d'objets fel karhba autonome b LiDAR",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "prévision mta3 as3ar el bourse b time series",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "GANs bech n7asnou résolution mta3 tsawer",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "federated learning 3al tsawer médicales bin les hôpitaux",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "codes correction d'erreurs quantiques kifech ye5dmou",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "modélisation mta3 el climat w prévision météo numérique",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "path planning lel drones fi blayes m3abyin",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "détection d'anomalies fel trafic réseau lel intrusions",
+      "kind": "near_miss",
+      "abstained": true
+     },
+     {
+      "query": "classification mta3 point clouds lel formes 3D",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "analyse expression des gènes b single-cell RNA sequencing",
+      "kind": "near_miss",
+      "abstained": false
+     },
+     {
+      "query": "chkoun asra3 quicksort wala mergesort?",
+      "kind": "near_miss",
+      "abstained": true
+     }
+    ]
+   }
+  },
+  "scope_balanced_accuracy": 0.817,
+  "out_n": 30,
   "in_scope_answered": "30/30",
   "queries": 30,
-  "references": 240,
+  "references": 733,
   "references_existing": 1.0,
   "precision_at_8_relevant": 0.583,
   "kept_per_review": 7.93,
   "abstained": 0,
-  "latency_s_mean": 0.42,
-  "latency_s_max": 0.99,
-  "out_of_scope_abstained": "4/5"
+  "latency_s_mean": 0.49,
+  "latency_s_max": 0.96,
+  "scope_threshold": 0.557,
+  "out_of_scope_abstained": "19/30",
+  "out_of_scope": [
+   {
+    "query": "What time does the bank open on Saturday?",
+    "abstained": true
+   },
+   {
+    "query": "How do I remove a coffee stain from a carpet?",
+    "abstained": true
+   },
+   {
+    "query": "Who painted the Mona Lisa?",
+    "abstained": false
+   },
+   {
+    "query": "Best beaches to visit in Djerba in summer",
+    "abstained": true
+   },
+   {
+    "query": "How long should I boil an egg?",
+    "abstained": true
+   },
+   {
+    "query": "Which team won the Africa Cup of Nations in 2019?",
+    "abstained": true
+   },
+   {
+    "query": "How to grow tomatoes on a balcony",
+    "abstained": true
+   },
+   {
+    "query": "What is the exchange rate between the dinar and the euro?",
+    "abstained": true
+   },
+   {
+    "query": "How do I change a flat tyre?",
+    "abstained": true
+   },
+   {
+    "query": "Recommend a good novel to read on holiday",
+    "abstained": true
+   },
+   {
+    "query": "When is the next solar eclipse?",
+    "abstained": true
+   },
+   {
+    "query": "How do I teach a puppy to sit?",
+    "abstained": true
+   },
+   {
+    "query": "What are the opening hours of the Bardo Museum?",
+    "abstained": true
+   },
+   {
+    "query": "How do I unlock my phone if I forgot the PIN?",
+    "abstained": true
+   },
+   {
+    "query": "Easy recipe for lablabi",
+    "abstained": true
+   },
+   {
+    "query": "Convolutional neural networks for medical image segmentation",
+    "abstained": false
+   },
+   {
+    "query": "Protein structure prediction with deep learning",
+    "abstained": false
+   },
+   {
+    "query": "Reinforcement learning for robot locomotion",
+    "abstained": false
+   },
+   {
+    "query": "Graph neural networks for predicting molecular properties",
+    "abstained": false
+   },
+   {
+    "query": "Object detection for autonomous driving with LiDAR",
+    "abstained": false
+   },
+   {
+    "query": "Forecasting stock prices with time-series models",
+    "abstained": false
+   },
+   {
+    "query": "Generative adversarial networks for image super-resolution",
+    "abstained": false
+   },
+   {
+    "query": "Federated learning on medical images across hospitals",
+    "abstained": false
+   },
+   {
+    "query": "Quantum error correction codes",
+    "abstained": true
+   },
+   {
+    "query": "Climate modelling and numerical weather prediction",
+    "abstained": true
+   },
+   {
+    "query": "Path planning for drones in cluttered environments",
+    "abstained": true
+   },
+   {
+    "query": "Anomaly detection in network traffic for intrusion detection",
+    "abstained": false
+   },
+   {
+    "query": "Point cloud classification of 3D shapes",
+    "abstained": false
+   },
+   {
+    "query": "Gene expression analysis with single-cell RNA sequencing",
+    "abstained": true
+   },
+   {
+    "query": "Speed of sorting algorithms such as quicksort and mergesort",
+    "abstained": true
+   }
+  ]
  },
  "freeze": [
   {
    "file": "labels/queries.tsv",
-   "sha256": "a4d1161dbec1afe0",
-   "first_commit": "2026-10-24"
+   "role": "test",
+   "date": "2026-10-24",
+   "sha256": "a4d1161dbec1afe026a858334af6be26b9ac50b873e35a557d7d02699c2245a6",
+   "ok": true,
+   "missing": false
   },
   {
    "file": "labels/qrels_chatgpt.tsv",
-   "sha256": "d17555bace7c8926",
-   "first_commit": "2026-10-24"
+   "role": "test",
+   "date": "2026-10-24",
+   "sha256": "785a5d8a9f3362863103d2b462dc53f5d9ab83e44e012ab66996b81d0bbfc1c9",
+   "ok": true,
+   "missing": false
   },
   {
-   "file": "labels/heldout.tsv",
-   "sha256": "e9fb0d9ceecdc35c",
-   "first_commit": "2026-10-26"
+   "file": "labels/qrels.tsv",
+   "role": "labels",
+   "date": "2026-10-24",
+   "sha256": "dde90a256c591bc791b291f1b4104a5b22c9c0ce6e47320545a46edbda9c3a58",
+   "ok": true,
+   "missing": false
   },
   {
    "file": "configs/splits.json",
-   "sha256": "c8044603f5cee806",
-   "first_commit": "2026-10-22"
+   "role": "test",
+   "date": "2026-10-22",
+   "sha256": "c7d4676f2fa7803c56b81044d49e87c4f600e014f952eda524f8c7fdf3f2a1fe",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/heldout.tsv",
+   "role": "test",
+   "date": "2026-10-26",
+   "sha256": "e9fb0d9ceecdc35cc1650d2b2511f78adecfc5bc4f378e3824bc9c32b9d72f66",
+   "ok": true,
+   "missing": false
   },
   {
    "file": "labels/dev_scope.tsv",
-   "sha256": "2ec3a09a38d8d381",
-   "first_commit": "not committed"
+   "role": "dev",
+   "date": "2026-10-26",
+   "sha256": "2ec3a09a38d8d38166b1b78722b7b54c11172c42395c217ae63a96cb5bb724c9",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/sections/headings.csv",
+   "role": "test",
+   "date": "2026-10-26",
+   "sha256": "bfa62b98257e9d3f776048999fee2b3f76794a5dbe0d6ce2d3214bc0053bbe98",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/sections/key.jsonl",
+   "role": "test",
+   "date": "2026-10-26",
+   "sha256": "f50c9526176f8ec6c0e4949cf9f867b1c9813d39c24e7eea06d451dc24248155",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/verify/items.jsonl",
+   "role": "test",
+   "date": "2026-10-26",
+   "sha256": "7ff65d02239bff977f7981157918e46260271e216b34a384ddfb78635e214e1d",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/verify/sheet_chatgpt.csv",
+   "role": "labels",
+   "date": "2026-10-26",
+   "sha256": "10f409afb24fe14971ca40c4a63e3b92639ebd0bad6b5a4fbb8c71861a722ba3",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "data/external/csabstruct/test.jsonl",
+   "role": "test",
+   "date": "2026-10-24",
+   "sha256": "de6dfac6e8efed842b45764b1b1c551d72d14da849022544bba95a8a1dcc09cc",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "data/external/scicite/test.parquet",
+   "role": "test",
+   "date": "2026-10-24",
+   "sha256": "94e84eb392c4977df948730b621e968641e2cb6708ce326f0a82cb45b0ca28dd",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/queries_multi.tsv",
+   "role": "test",
+   "date": "2026-11-07",
+   "sha256": "c80d556e12c7c206bb8b3073f2829a5a3fd68ad369fc888c04e0cee980da9e5c",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/dev_scope_multi.tsv",
+   "role": "dev",
+   "date": "2026-11-07",
+   "sha256": "a961a20ff02db3f7fa996c14308b21b3736bda658ecab80a4073ee0393456894",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/scope_test.tsv",
+   "role": "test",
+   "date": "2026-11-07",
+   "sha256": "d7084e310a27fe5f90349ab056648755ce89fbb77690ede9bbf11376cda4dc41",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/qrels_claude.tsv",
+   "role": "labels",
+   "date": "2026-11-07",
+   "sha256": "35967f54a5c6b00126340698cacc262e922770cf613c3ce6bfc5eaa469d1d153",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/robustness/paraphrases.tsv",
+   "role": "test",
+   "date": "2026-11-21",
+   "sha256": "cf1d2e915f29c1caed7e161424a6c278760354334db777c3f1021645396e2d87",
+   "ok": true,
+   "missing": false
+  },
+  {
+   "file": "labels/inconsistency/perturbations.jsonl",
+   "role": "test",
+   "date": "2026-11-21",
+   "sha256": "dac2904481e26e57c481c9f2048cf0b0880f963697a2304d2ad6358fc0251473",
+   "ok": true,
+   "missing": false
   }
  ],
  "errors": {
-  "claims (patterns) | method cue fired on a background sentence": 18,
-  "claims (patterns) | method cue fired on a result sentence": 8,
-  "claims (patterns) | method cue fired on an objective sentence": 4,
-  "claims (patterns) | no cue: defaulted to background (true: method)": 222,
-  "claims (patterns) | no cue: defaulted to background (true: objective)": 44,
-  "claims (patterns) | no cue: defaulted to background (true: other)": 40,
-  "claims (patterns) | no cue: defaulted to background (true: result)": 101,
-  "claims (patterns) | objective cue fired on a background sentence": 14,
-  "claims (patterns) | objective cue fired on a method sentence": 62,
-  "claims (patterns) | objective cue fired on a result sentence": 12,
-  "claims (patterns) | result cue fired on a background sentence": 22,
-  "claims (patterns) | result cue fired on a method sentence": 28,
-  "claims (patterns) | result cue fired on an objective sentence": 4,
-  "retrieval | French query: no shared word with English papers": 25,
+  "claims (patterns) | method cue fired on another role": 30,
+  "claims (patterns) | no cue word: defaulted to background": 407,
+  "claims (patterns) | objective cue fired on another role": 88,
+  "claims (patterns) | result cue fired on another role": 54,
+  "language id | TN question detected as EN": 2,
+  "language id | TN question detected as FR": 3,
+  "retrieval | AR: translated terms too generic": 6,
+  "retrieval | FR: translated terms too generic": 2,
+  "retrieval | TN: translated terms too generic": 1,
   "retrieval | match inside a related-work section": 4,
   "retrieval | query words matched, different topic": 25,
   "retrieval | relevant paper ranked below 10": 98,
   "sections | heading word unknown to the lexicon -> inherited parent type": 13,
   "sections | heading word unknown to the lexicon -> other": 8,
   "sections | inside appendix: forced to appendix": 2,
-  "sections | lexicon keyword points to another type (discussion)": 1,
-  "sections | lexicon keyword points to another type (experiments)": 2,
-  "sections | lexicon keyword points to another type (method)": 8,
-  "sections | lexicon keyword points to another type (related_work)": 3,
-  "sections | lexicon keyword points to another type (results)": 4
+  "sections | lexicon keyword points to another type": 18
  }
 }
