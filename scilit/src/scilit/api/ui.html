@@ -63,6 +63,10 @@ section.block{padding:70px 0}.head{display:flex;justify-content:space-between;al
 .ev{display:none;margin-top:10px;padding:12px;background:#fff;border-radius:10px;font-size:.85rem;color:var(--ink2)}.ev b{color:var(--ink)}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:20px}
 .kpi{background:var(--sky);border-radius:16px;padding:16px}.kpi b{display:block;font-size:1.7rem;line-height:1.1}.kpi span{font-size:.8rem;color:var(--ink2)}
+.vb{display:inline-block;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;margin-right:10px;background:var(--green);color:#fff;cursor:help}
+.pipe{display:flex;gap:8px;margin:18px 0}.pipe div{flex:1;text-align:center;padding:12px 6px;border-radius:14px;background:#f1f4f2;color:var(--ink2);font-weight:600;font-size:.9rem;transition:.4s}
+.pipe div.on{background:var(--mint2);color:var(--green-dk)}.pipe div.done{background:var(--green);color:#fff}.pipe small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
+.kpi.inv{background:var(--mint)}.kpi.inv b{color:var(--green)}
 .kpi.hl{background:var(--green)}.kpi.hl b,.kpi.hl span{color:#fff}
 .scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.86rem}
 th{text-align:left;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink2);padding:10px;border-bottom:2px solid var(--ink)}
@@ -82,21 +86,26 @@ footer{background:var(--ink);color:#c9d2e3;padding:46px 0 26px;margin-top:40px}
 footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:26px}footer h4{color:#fff;margin-bottom:10px;font-size:.95rem}
 footer a,footer p{color:#c9d2e3;font-size:.86rem;text-decoration:none;display:block;line-height:1.9}footer .logo{color:#fff}footer .logo small{color:#9fb0cc}
 .copy{text-align:center;font-size:.78rem;color:#8193b3;margin-top:28px}
+.save{all:unset;cursor:pointer;font-size:.76rem;font-weight:600;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);white-space:nowrap;margin-left:8px;vertical-align:2px}
+.save:hover{border-color:var(--green);color:var(--green)}.save.on{background:var(--ochre-soft);border-color:#f0dcb0;color:var(--ochre)}
+.pin{all:unset;cursor:pointer;font-size:.74rem;font-weight:600;padding:2px 9px;border-radius:999px;background:#fff;color:var(--ink2);margin-left:8px;opacity:.55;transition:.15s}.s:hover .pin{opacity:1}.pin:hover{color:var(--green)}.pin.done{opacity:1;color:var(--green)}
+.banner{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--ochre-soft);border:1.5px solid #f0dcb0;border-radius:14px;padding:10px 14px;margin-bottom:16px;font-size:.9rem}
+#toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:.9rem;opacity:0;transform:translateY(10px);transition:.25s;z-index:50;pointer-events:none}#toast.show{opacity:1;transform:none;pointer-events:auto}#toast a{color:#cfe9d9;margin-left:10px}
 @media(min-width:1500px){body{font-size:16px}h1{font-size:3.6rem}h2{font-size:2.3rem}}
 @media(max-width:900px){.wrap{padding:0 20px}.hero .wrap,.about{grid-template-columns:1fr}.cards,.examples,.stats{grid-template-columns:1fr 1fr}.links{display:none}footer .wrap{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr}h1{font-size:2.3rem}}
 </style></head><body>
 <header class="topbar"><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 48 48" width="40" height="40" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#cfe9d9"/><rect x="11" y="9" width="20" height="26" rx="3" fill="#fff" stroke="#14294b" stroke-width="2.2"/><path d="M15 16h12M15 21h12M15 26h7" stroke="#14294b" stroke-width="2" stroke-linecap="round"/><circle cx="31" cy="30" r="8" fill="#fff" stroke="#2f7d5b" stroke-width="2.6"/><path d="m27.6 30 2.3 2.3 4-4.4" fill="none" stroke="#2f7d5b" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="m36.8 35.8 4.2 4.2" stroke="#2f7d5b" stroke-width="3" stroke-linecap="round"/></svg><div><b>Sci<i>Lit</i></b><small>États de l'art vérifiés</small></div></a>
 <nav class="links"><a href="#top">Accueil</a><a href="#how">Fonctionnement</a><a href="#tool">Outil</a><a href="#examples">Exemples</a><a href="#tool" onclick="show('eval')">Évaluation</a></nav>
-<a class="btn primary" href="#tool">Essayer →</a></div></header>
+<a class="btn primary" href="#tool">Essayer →</a></div></header><div id="toast"></div>
 
 <section class="hero" id="top"><div class="wrap"><div>
 <div class="hi">Assistant de revue de littérature en NLP 🔬</div>
 <h1>Des états de l'art <em>vérifiés</em>, phrase par phrase</h1>
 <p class="lead">SciLit retrouve les articles pertinents, compare leurs méthodes et leurs résultats, puis rédige une synthèse dont chaque phrase est confrontée au passage qu'elle cite. Aucune citation inventée.</p>
-<div class="ask"><input id="q" value="LoRA vs full fine-tuning in low-resource settings"><button class="btn primary" onclick="go('search')">Rechercher</button></div>
+<div class="ask"><input id="q" value="LoRA vs full fine-tuning in low-resource settings" placeholder="Posez votre question de recherche…"><button class="btn primary" onclick="go('search')">Rechercher</button></div>
 <div class="actions"><button class="btn primary" id="gen" onclick="go('review')">Générer une revue vérifiée →</button><button class="btn ghost" onclick="doBib()">Exporter BibTeX ⤓</button></div>
-<label class="mode"><input type="checkbox" id="bronze"> Mode Bronze : composants classiques uniquement (BM25, règles, gabarits), sans modèle neuronal</label>
-<div class="langs">Questions en <span>EN</span><span>FR</span><span>AR</span> · modèles ouverts, exécutés en local</div>
+<label class="mode"><input type="checkbox" id="bronze"> Mode Bronze : composants classiques uniquement (règles, lexique, BM25, gabarits), sans modèle neuronal · questions en EN, FR, AR ou tunisien</label>
+
 </div><div><svg viewBox="0 0 520 420" class="art" aria-hidden="true">
 <path d="M70 210c0-110 90-180 200-175 120 5 210 70 200 180-9 105-95 175-215 170C135 380 70 320 70 210z" fill="#dff1e6"/>
 <g fill="#14294b"><path d="M60 80l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><path d="M455 60l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/><path d="M470 330l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/></g>
@@ -146,7 +155,7 @@ footer a,footer p{color:#c9d2e3;font-size:.86rem;text-decoration:none;display:bl
 <li><b>Extraction.</b> SciBERT sur CSAbstruct (0,76 macro-F1), hedging, chiffres.</li>
 <li><b>Citations.</b> SciBERT sur SciCite (0,855 macro-F1, résultat publié reproduit).</li>
 <li><b>Génération.</b> Qwen2.5-7B local, citer ou s'abstenir, sortie JSON.</li>
-<li><b>Vérification.</b> Existence, attribution, chiffres, NLI DeBERTa-v3.</li>
+<li><b>Vérification.</b> Existence, attribution, chiffres, MiniCheck.</li>
 </ol></section></div></div></section>
 
 <section class="block" id="examples"><div class="wrap"><div class="head"><div><div class="kicker">Exemples</div><h2>Questions <u>à essayer</u></h2></div><p>Tirées des 30 requêtes de test. Cliquez pour lancer la recherche.</p></div>
@@ -166,7 +175,14 @@ footer a,footer p{color:#c9d2e3;font-size:.86rem;text-decoration:none;display:bl
 <div class="copy">SciLit assiste la lecture, il ne la remplace pas : lisez les articles cités.</div></footer>
 <script>
 const $=id=>document.getElementById(id),q=()=>$('q').value,esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-let ids=[];
+let ids=[],SAVED=new Set(),CUR_RID=null,PINS=[];
+function toast(m,link){const t=$('toast');t.innerHTML=esc(m)+(link?` <a href="${link[1]}">${link[0]}</a>`:'');t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),3200)}
+const saveBtn=pid=>`<button class="save${SAVED.has(pid)?' on':''}" data-pid="${esc(pid)}" onclick="savePaper(this)">${SAVED.has(pid)?'★ Sauvegardé':'☆ Sauvegarder'}</button>`;
+async function savePaper(b){const pid=b.dataset.pid;if(SAVED.has(pid))return toast('Déjà dans votre bibliothèque',['Voir','/espace#library']);
+ const r=await fetch('/api/library',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({paper_id:pid,source:q()})});if(!r.ok)return toast('Sauvegarde impossible');
+ SAVED.add(pid);document.querySelectorAll(`.save[data-pid="${CSS.escape(pid)}"]`).forEach(x=>{x.classList.add('on');x.textContent='★ Sauvegardé'});toast('Ajouté à « à lire »',['Mon espace','/espace#library']);window.SIDE&&SIDE.refresh()}
+async function pin(b,k){if(b.classList.contains('done'))return;const p=PINS[k];const r=await fetch('/api/notes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({quote:p.quote,paper_id:p.paper_id,review_id:CUR_RID})});
+ if(!r.ok)return toast('Note impossible');b.classList.add('done');b.textContent='✓ Notée';toast('Phrase ajoutée à vos notes',['Commenter','/espace#notes']);window.SIDE&&SIDE.refresh()}
 const STOP=new Set('the and for with from that this what how does are into over between versus vs les des une pour avec dans sur est qui que'.split(' '));
 function hl(t){let h=esc(t);const w=q().toLowerCase().split(/[^\p{L}\p{N}-]+/u).filter(x=>x.length>3&&!STOP.has(x));
  w.forEach(x=>{const safe=x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');h=h.replace(new RegExp('(?<![\\p{L}\\p{N}])('+safe+'[\\p{L}\\p{N}-]*)','giu'),'<mark>$1</mark>')});
@@ -174,15 +190,28 @@ function hl(t){let h=esc(t);const w=q().toLowerCase().split(/[^\p{L}\p{N}-]+/u).
 const wait=m=>`<p class="empty"><span class="spin"></span>${m}</p>`;const LABEL={supported:'soutenue',insufficient:'insuffisante',contradicted:'contredite',number_mismatch:'chiffre faux',misattributed:'mal attribuée',not_found:'source inventée'};
 function show(t){document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.tab').forEach(s=>s.classList.toggle('on',s.id==='t-'+t));if(t==='eval')loadEval()}
 $('nav').onclick=e=>{if(e.target.dataset.t)show(e.target.dataset.t)};
-async function doSearch(){show('search');$('search').innerHTML=wait('Recherche dans 68 510 passages…');
+async function doSearch(){show('search');$('search').innerHTML=wait('Recherche dans 68 510 passages…');fetch('/ready').then(r=>r.json()).then(x=>{const e=document.querySelector('#search .empty');if(!x.ready&&e)e.insertAdjacentHTML('beforeend','<br><small>Premier lancement : les modèles se chargent (1 à 3 min). Les recherches suivantes prennent quelques secondes.</small>')}).catch(()=>{});
  const r=await (await fetch('/search?q='+encodeURIComponent(q()))).json();ids=r.results.map(x=>x.paper_id);
  $('search').innerHTML=`<h2>${r.results.length} articles</h2><p class="sub">BM25 + BGE-M3 → RRF → cross-encoder · ${r.latency_s} s</p>`+r.results.map(x=>
- `<div class="result"><div class="rank">${String(x.rank).padStart(2,'0')}</div><div><h3>${esc(x.title)}</h3><div class="meta"><span class="chip">${esc((x.section||'').replace('_',' '))}</span></div><div class="passage">${hl(x.text.slice(0,460))}…</div></div></div>`).join('')}
+ `<div class="result"><div class="rank">${String(x.rank).padStart(2,'0')}</div><div><h3>${esc(x.title)}${saveBtn(x.paper_id)}</h3><div class="meta"><span class="chip">${esc((x.section||'').replace('_',' '))}</span></div><div class="passage">${hl(x.text.slice(0,460))}…</div></div></div>`).join('')}
+function meter(m){if(!m)return'';const L={'supports':['soutient','#2e7d5b'],'contradicts':['contredit','#c0392b'],'mixed':['mitigé','#e3b23c'],'no answer':['sans réponse','#9aa5b1']};const tot=m.papers.length||1;
+ const bar=Object.keys(L).map(k=>m.counts[k]?`<span title="${L[k][0]}" style="display:inline-block;height:12px;width:${100*m.counts[k]/tot}%;background:${L[k][1]}"></span>`:'').join('');
+ return `<div class="s"><b>Position des articles</b> <span class="meta">« ${esc(m.statement)} »</span><div style="margin:8px 0;border-radius:6px;overflow:hidden;display:flex;background:#eef1f4">${bar}</div>`+
+  Object.keys(L).filter(k=>m.counts[k]).map(k=>`<span style="margin-right:12px;color:${L[k][1]}"><b>${m.counts[k]}</b> ${L[k][0]}</span>`).join('')+
+  `<div class="meta" style="margin-top:6px">${m.papers.map(p=>esc(p.title)+' : '+L[p.stance][0]+(p.evidence.length?' ('+p.evidence.join(', ')+')':'')).join(' · ')}</div></div>`}
 async function doReview(){const b=$('gen');b.disabled=true;show('review');const bronze=$('bronze').checked;
- $('review').innerHTML=wait(bronze?'Mode Bronze : BM25, extraits par règles, revue par gabarit… (quelques secondes)':'Lecture de chaque article, puis synthèse et vérification de chaque phrase… (2 à 3 minutes)');
- try{const r=await (await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q(),mode:bronze?'bronze':'full'})})).json();
+ if(bronze)$('review').innerHTML=wait('Mode Bronze : BM25, extraits par règles, revue par gabarit… (quelques secondes)');
+ else{const ST=[['Recherche','8 articles',0],['Lecture','affirmations vérifiées',15],['Rédaction','plan puis phrases',230],['Vérification','MiniCheck',330]],t0=Date.now();
+  $('review').innerHTML='<div class="pipe" id="pipe">'+ST.map(x=>`<div><span class="spin"></span>${x[0]}<small>${x[1]}</small></div>`).join('')+'</div><p class="empty" id="pipe-t">Étapes estimées d\'après le temps écoulé · environ 6 minutes</p>';
+  clearInterval(window.PT);window.PT=setInterval(()=>{const e=$('pipe');if(!e)return clearInterval(window.PT);const sec=(Date.now()-t0)/1000;let cur=0;ST.forEach((x,i)=>{if(sec>=x[2])cur=i});
+   [...e.children].forEach((d,i)=>{d.className=i<cur?'done':i===cur?'on':'';d.querySelector('.spin').style.display=i===cur?'inline-block':'none'});$('pipe-t').textContent=Math.floor(sec)+' s écoulées · étapes estimées d\'après le temps'},1000)}
+ try{const res=await fetch('/review',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q(),mode:bronze?'bronze':'full'})});const r=await res.json();clearInterval(window.PT);if(!res.ok)throw new Error(r.detail||res.statusText);
+ CUR_RID=r.history_id??null;renderReview(r);if(CUR_RID){toast('Revue enregistrée',['Mon espace','/espace#history']);window.SIDE&&SIDE.refresh()}
+ }catch(e){$('review').innerHTML='<p class="empty">Erreur : '+esc(String(e.message||e))+'</p>'}b.disabled=false}
+function renderReview(r,banner=''){PINS=[];
  const L=r.latency_s,tr=r.trace;
- const trace=tr?`<div class="trace"><h3>Chemin complet (mode Bronze)</h3><b>1. Requête normalisée (tokens BM25) :</b> ${tr.tokens.map(t=>'<code>'+esc(t)+'</code>').join('')||'<i>aucun token</i>'}
+ const trace=tr?`<div class="trace"><h3>Chemin complet (mode Bronze)</h3><b>0. Langue détectée (règles) :</b> <code>${tr.lang||'EN'}</code>${tr.translated?`<br><b>Traduction par lexique :</b> ${(tr.lexicon||[]).map(x=>'<code>'+esc(x)+'</code>').join('')||'<i>aucun terme du lexique</i>'}${(tr.untranslated||[]).length?' · non traduits : '+tr.untranslated.map(x=>'<code>'+esc(x)+'</code>').join(''):''}`:''}
+  <br><b>1. Requête normalisée (tokens BM25) :</b> ${tr.tokens.map(t=>'<code>'+esc(t)+'</code>').join('')||'<i>aucun token</i>'}
   <br><b>Couverture de la question :</b> ${tr.scope} (seuil ${tr.scope_threshold}, choisi sur dev) ${tr.scope<tr.scope_threshold?'→ <b>hors périmètre</b>, SciLit s\'abstient':'→ dans le périmètre'}
   <br><b>2. Articles retrouvés (BM25) :</b>${tr.papers.length?'<table>'+tr.papers.map(p=>`<tr><td>${p.rank}</td><td>${esc(p.title)}</td><td>${esc(p.section)}</td><td>score ${p.bm25}</td></tr>`).join('')+'</table>':' <i>aucun article ne contient ces mots : hors périmètre</i>'}
   <b>3. Phrases candidates lues par article :</b> ${Object.values(tr.evidence).join(' · ')||'0'}
@@ -191,24 +220,27 @@ async function doReview(){const b=$('gen');b.disabled=true;show('review');const 
  const nclaims=Object.values(cc).reduce((x,y)=>x+y,0),relevant=r.cards.filter(x=>x.relevant).length;
  const src=(cid,key)=>{const x=C[cid];if(!x)return'';return `<div class="ev" id="${key}"><b>${esc(x.label)} et al. ${x.year}</b> · ${esc(x.title)}<br><i>${esc(x.text)}</i><br>${x.quotes.map(t=>'« '+hl(t)+' »').join('<br>')}</div>`};
  const cite=(cid,key)=>`<span class="cite" onclick="tog('${key}')">[${cid}${C[cid]?' · '+esc(C[cid].label)+' '+C[cid].year:''}]</span>`;
- const sent=(s,i)=>`<div class="s ${s.status==='supported'?'':'removed '+s.status}"><span class="st ${s.status}">${LABEL[s.status]}</span>${hl(s.text)}`+
-  s.cites.map(id=>cite(id,'x'+i+id)).join('')+s.cites.map(id=>src(id,'x'+i+id)).join('')+'</div>';
+ const sent=(s,i)=>`<div class="s ${s.status==='supported'?'':'removed '+s.status}">${s.status==='supported'?'<span class="vb" title="MiniCheck : cette phrase est soutenue par les phrases sources de ses citations">✓ vérifiée</span>':`<span class="st ${s.status}">${LABEL[s.status]}</span>`}${hl(s.text)}`+
+  s.cites.map(id=>cite(id,'x'+i+id)).join('')+(s.status==='supported'?pinBtn(s.text+' ('+[...new Set(s.cites.map(id=>C[id]?C[id].label+' et al. '+C[id].year:id))].join(' ; ')+')',C[s.cites[0]]?.paper_id):'')+s.cites.map(id=>src(id,'x'+i+id)).join('')+'</div>';
+ const pinBtn=(quote,pid)=>`<button class="pin" title="Ajouter cette phrase à mes notes" onclick="pin(this,${PINS.push({quote,paper_id:pid||null})-1})">📌 Noter</button>`;
  const kept=r.sentences.filter(s=>s.status==='supported'),rem=r.sentences.filter(s=>s.status!=='supported');
  const parts=[...new Set(kept.map(s=>s.part))].sort((x,y)=>(y==='answer')-(x==='answer'));
  const body=parts.map((p,k)=>`<h3 style="margin:16px 0 6px">${p==='answer'?'Réponse':esc(p)}</h3>`+kept.filter(s=>s.part===p).map((s,i)=>sent(s,'k'+k+'_'+i)).join('')).join('');
- const cards=r.cards.filter(x=>x.relevant&&x.claims.some(y=>y.status==='supported')).map((x,k)=>`<div class="s"><b>${esc(x.title)}</b> <span class="meta">${esc(x.first_author)} · ${x.year}</span>`+
+ const cards=r.cards.filter(x=>x.relevant&&x.claims.some(y=>y.status==='supported')).map((x,k)=>`<div class="s"><b>${esc(x.title)}</b> <span class="meta">${esc(x.first_author)} · ${x.year}</span>${saveBtn(x.paper_id)}`+
   x.claims.filter(y=>y.status==='supported').map(y=>`<div style="margin-top:6px">${hl(y.text)} ${cite(y.id,'c'+k+y.id)}${src(y.id,'c'+k+y.id)}</div>`).join('')+'</div>').join('');
- $('review').innerHTML=`<div class="kpis"><div class="kpi hl"><b>${c.supported}/${n}</b><span>phrases de synthèse soutenues</span></div>
+ const inv=r.sentences.reduce((a,s)=>a+s.cites.filter(id=>!C[id]).length,0);
+ $('review').innerHTML=banner+`<div class="kpis"><div class="kpi"><b>${r.cards.length}</b><span>articles lus</span></div><div class="kpi"><b>${n}</b><span>phrases écrites</span></div>
+  <div class="kpi hl"><b>${c.supported}</b><span>phrases vérifiées</span></div><div class="kpi inv"><b>${inv}</b><span>citation inventée</span></div></div><div class="kpis">
   <div class="kpi"><b>${relevant}/${r.cards.length}</b><span>articles lus jugés pertinents</span></div><div class="kpi"><b>${cc.supported}/${nclaims}</b><span>affirmations vérifiées dans les articles</span></div>
-  <div class="kpi"><b>${(r.latency_s.search+r.latency_s.reading+r.latency_s.synthesis).toFixed(1)} s</b><span>latence totale</span></div></div>${trace}
+  <div class="kpi"><b>${(r.latency_s.search+r.latency_s.reading+r.latency_s.synthesis).toFixed(1)} s</b><span>latence totale</span></div></div>${trace}${meter(r.stance)}
   ${r.abstained?`<div class="s removed insufficient"><span class="st insufficient">corpus insuffisant</span>${esc(r.gaps)}</div>`:`${r.thin_evidence?'<div class="s" style="border-left:3px solid #e3b23c"><span class="st insufficient">preuves minces</span>un seul article du corpus traite cette question</div>':''}<h2>Revue vérifiée</h2><p class="sub">Écrite uniquement à partir d'affirmations vérifiées dans chaque article · cliquez sur une citation pour lire les phrases sources.</p>${body||'<p class="empty">Aucune phrase soutenue.</p>'}
   ${r.gaps?`<div class="s" style="border-left:3px solid #e3b23c"><span class="st insufficient">couverture des preuves</span>${esc(r.gaps)}</div>`:''}`}
   ${cards?'<h2 style="margin-top:18px">Ce que dit chaque article</h2>'+cards:''}
   ${rem.length?'<h2 style="margin-top:18px">Retirées par la vérification</h2>'+rem.map((s,i)=>sent(s,'r'+i)).join(''):''}`;
  const cell=x=>x?hl(x.text.length>200?x.text.slice(0,x.text.lastIndexOf(' ',200))+' …':x.text):'<span class="na">non rapporté</span>';
  $('table').innerHTML='<table><tr><th>Article</th><th>Question</th><th>Méthode</th><th>Données</th><th>Résultats</th><th>Limites</th></tr>'+r.table.map(x=>
-  `<tr><td class="paper"><b>${esc(x.title)}</b><br><span class="meta">${esc(x.first_author)} · ${x.year}</span></td><td>${cell(x.question)}</td><td>${cell(x.method)}</td><td>${cell(x.data)}</td><td>${cell(x.results)}</td><td>${cell(x.limits)}</td></tr>`).join('')+'</table>';
- }catch(e){$('review').innerHTML='<p class="empty">Erreur : vérifiez qu\'Ollama est lancé.</p>'}b.disabled=false}
+  `<tr><td class="paper"><b>${esc(x.title)}</b><br><span class="meta">${esc(x.first_author)} · ${x.year}</span><br>${saveBtn(x.paper_id)}</td><td>${cell(x.question)}</td><td>${cell(x.method)}</td><td>${cell(x.data)}</td><td>${cell(x.results)}</td><td>${cell(x.limits)}</td></tr>`).join('')+'</table>';
+}
 function tog(id){const e=$(id);e.style.display=e.style.display==='block'?'none':'block'}
 async function doBib(){if(!ids.length){alert("Faites d'abord une recherche.");return}const t=await (await fetch('/bibtex?ids='+ids.join(','))).text();
  show('search');$('search').insertAdjacentHTML('afterbegin',`<h2>BibTeX</h2><pre>${esc(t)}</pre>`)}
@@ -221,7 +253,26 @@ async function loadEval(){const s=await (await fetch('/stats')).json();const f=v
  <tr><td>Rôle des phrases (CSAbstruct)</td><td>${f(s.roles?.rules)}</td><td>${f(s.roles?.tfidf)}</td><td>${f(s.roles?.scibert_mean)} ± ${f(s.roles?.scibert_std)}</td></tr>
  <tr><td>Fonction des citations (SciCite)</td><td>—</td><td>${f(s.citfunc?.tfidf)}</td><td>${f(s.citfunc?.scibert_mean)} ± ${f(s.citfunc?.scibert_std)}</td></tr></table>`}
 
-function go(t){document.getElementById('tool').scrollIntoView();t==='search'?doSearch():doReview()}
+function go(t){if(!q().trim()){$('q').focus();return toast('Écrivez d\'abord votre question')}
+ if(new URLSearchParams(location.search).has('review')){history.replaceState(null,'','/');CUR_RID=null;window.SIDE&&SIDE.active()}
+ document.getElementById('tool').scrollIntoView();t==='search'?doSearch():doReview()}
+// "Nouvelle question" (side bar): empty question, empty results, back to the question box
+function newQuestion(){CUR_RID=null;ids=[];PINS=[];$('q').value='';history.replaceState(null,'','/');show('search');
+ $('search').innerHTML='<p class="empty">Lancez une recherche depuis le haut de la page, ou choisissez un exemple plus bas.</p>';
+ $('review').innerHTML='<p class="empty">Chaque phrase générée sera confrontée au passage qu\'elle cite.</p>';
+ $('table').innerHTML='<p class="empty">Disponible après une revue.</p>';
+ window.scrollTo({top:0,behavior:'smooth'});setTimeout(()=>$('q').focus({preventScroll:true}),350)}
+$('q').addEventListener('keydown',e=>{if(e.key==='Enter')go('search')});
 function ask(el){$('q').value=el.querySelector('p').textContent;go('search')}
 fetch('/stats').then(r=>r.json()).then(s=>{$('k-papers').textContent=s.papers.toLocaleString('fr');$('k-chunks').textContent=s.chunks.toLocaleString('fr');$('k-cit').textContent=s.citfunc?(+s.citfunc.scibert_mean).toFixed(3):'—'}).catch(()=>{});
-</script></body></html>
+// Mon espace: saved papers are marked; /?review=ID reopens a saved review, /?q=...&run=search relaunches a search
+async function boot(){try{SAVED=new Set(await (await fetch('/api/library/ids')).json())}catch(e){}
+ const u=new URLSearchParams(location.search);
+ if(u.get('review')){try{const h=await (await fetch('/api/history/'+u.get('review'))).json();if(!h.data)throw 0;$('q').value=h.question;CUR_RID=h.id;
+   $('tool').scrollIntoView();show('review');ids=h.data.table.map(x=>x.paper_id);
+   renderReview(h.data,`<div class="banner">📂 <span>Revue enregistrée le <b>${new Date(h.created*1000).toLocaleString('fr-FR',{dateStyle:'long',timeStyle:'short'})}</b>, ouverte depuis Mon espace.</span><span style="flex:1"></span><a class="btn soft" style="padding:6px 12px" href="/espace#history">← Mon espace</a></div>`)}
+  catch(e){toast('Revue introuvable')}}
+ else if(u.has('new'))newQuestion();
+ else if(u.get('q')){$('q').value=u.get('q');if(u.get('run')==='search')go('search')}}
+boot();
+</script><script src="/shell.js"></script></body></html>

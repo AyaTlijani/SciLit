@@ -1,0 +1,252 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mon espace · SciLit</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'><rect width='48' height='48' rx='14' fill='%23cfe9d9'/><rect x='11' y='9' width='20' height='26' rx='3' fill='%23fff' stroke='%2314294b' stroke-width='2.2'/><circle cx='31' cy='30' r='8' fill='%23fff' stroke='%232f7d5b' stroke-width='2.6'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8f1;--ink:#1e3a2b;--ink2:#5e6f64;--green:#2f7d5b;--green-dk:#24634a;--leaf:#7fb98d;--line:#e2e9df;
+--mint:#e3f1e6;--sage:#d6e8d9;--butter:#fbf1d4;--blush:#f8e4da;--mist:#e4eef0;--lilac:#ece7f4;--red:#b42318;--red-soft:#fde8e6;
+--sans:"Outfit",-apple-system,"Segoe UI",sans-serif;--serif:"Fraunces",Georgia,serif;--r:22px;--shadow:0 14px 30px -22px rgba(30,58,43,.45)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.6 var(--sans);color:var(--ink);background:var(--bg);min-height:100vh}
+a{color:inherit}
+main{max-width:1320px;margin:auto;padding:0 36px 40px;position:relative}
+/* hero */
+.hero{position:relative;padding:34px 0 18px;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+.hero .deco{position:absolute;right:-10px;top:-6px;width:230px;opacity:.9;pointer-events:none}
+.kicker{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-weight:600;font-size:.85rem;background:var(--mint);border-radius:999px;padding:3px 12px}
+h1{font:600 2.6rem/1.08 var(--serif);letter-spacing:-.01em;margin:10px 0 6px}h1 em{font-style:italic;color:var(--green)}
+.lead{color:var(--ink2);max-width:560px}
+.tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:relative;z-index:1}
+.find{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:8px 10px 8px 16px;width:min(340px,100%);box-shadow:var(--shadow)}
+.find:focus-within{border-color:var(--green)}
+.find input{flex:1;border:0;font:500 .95rem var(--sans);color:var(--ink);background:transparent;min-width:0}.find input:focus{outline:none}
+.find kbd{font:600 .72rem var(--sans);border:1px solid var(--line);border-radius:6px;padding:1px 7px;color:var(--ink2)}
+/* buttons, chips */
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:999px;border:1.5px solid transparent;font:600 .88rem var(--sans);cursor:pointer;text-decoration:none;transition:.15s;background:none;color:var(--ink)}
+.btn.primary{background:var(--green);color:#fff}.btn.primary:hover{background:var(--green-dk)}
+.btn.ghost{background:#fff;border-color:var(--line)}.btn.ghost:hover{border-color:var(--green);color:var(--green)}
+.btn.small{padding:6px 13px;font-size:.8rem}.btn.danger{color:var(--red)}.btn.danger:hover{background:var(--red-soft)}
+.btn.soft{background:rgba(255,255,255,.7);border-color:rgba(30,58,43,.08)}.btn.soft:hover{background:#fff}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.74rem;font-weight:600;padding:3px 11px;border-radius:999px;background:rgba(255,255,255,.75);color:var(--green-dk);border:1px solid rgba(30,58,43,.08)}
+.chip.click{cursor:pointer;text-decoration:none}.chip.click:hover{background:#fff;border-color:var(--green)}
+/* stat tiles */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:8px 0 24px}
+.stat{border-radius:var(--r);padding:18px 20px;cursor:pointer;transition:.2s;position:relative;overflow:hidden}
+.stat:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.stat b{display:block;font:600 2.1rem/1 var(--serif)}.stat span{font-size:.85rem;color:var(--ink2)}
+.stat svg{position:absolute;right:12px;bottom:8px;opacity:.55}
+.c-mint{background:var(--mint)}.c-sage{background:var(--sage)}.c-butter{background:var(--butter)}.c-blush{background:var(--blush)}.c-mist{background:var(--mist)}.c-lilac{background:var(--lilac)}
+/* masonry */
+.masonry{column-count:3;column-gap:18px}
+.pin{break-inside:avoid;margin:0 0 18px;border-radius:var(--r);padding:18px 20px;background:#fff;border:1px solid var(--line);transition:.2s;display:block;width:100%}
+.pin:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+.pin.c-mint,.pin.c-sage,.pin.c-butter,.pin.c-blush,.pin.c-mist,.pin.c-lilac{border-color:transparent}
+.pin h3{font-size:1.02rem;line-height:1.35}.pin h3 a{text-decoration:none}.pin h3 a:hover{color:var(--green)}
+.pin h2{font:600 1.25rem/1.2 var(--serif);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.meta{color:var(--ink2);font-size:.8rem;margin:3px 0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.band{height:6px;border-radius:99px;margin:-4px 0 12px;width:46px}
+.band.to_read{background:#e3b23c}.band.reading{background:#e58e6b}.band.read{background:var(--green)}
+.seg{display:inline-flex;background:rgba(30,58,43,.06);border-radius:999px;padding:3px}.seg button{all:unset;cursor:pointer;font-size:.76rem;font-weight:600;padding:4px 11px;border-radius:999px;color:var(--ink2)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 2px 6px rgba(30,58,43,.15)}.seg button.on.to_read{color:#a37412}.seg button.on.reading{color:#c0603a}.seg button.on.read{color:var(--green)}
+.star{all:unset;cursor:pointer;font-size:1.25rem;line-height:1;color:#c5cfc6;transition:.15s}.star:hover{transform:scale(1.15)}.star.on{color:#e3a72f}
+textarea,.in{width:100%;font:15px/1.5 var(--sans);color:var(--ink);border:1.5px solid transparent;border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.75);resize:vertical}
+.pin:not([class*=c-]) textarea,.pin:not([class*=c-]) .in{background:var(--bg)}
+textarea:focus,.in:focus{outline:none;border-color:var(--green);background:#fff}
+.in.tags{font-size:.82rem;padding:6px 12px;width:auto;min-width:150px;flex:1;border-radius:999px}
+.saved{font-size:.75rem;color:var(--green);opacity:0;transition:.3s;display:block;height:0;transform:translateY(2px)}.saved.show{opacity:1}
+blockquote{border-left:4px solid var(--green);background:rgba(255,255,255,.8);border-radius:0 14px 14px 0;padding:10px 14px;margin:8px 0;font-size:.93rem}
+.vb{display:inline-block;font-size:.64rem;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:8px;background:var(--green);color:#fff;vertical-align:1px}
+.filters{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.sp{flex:1}
+.compose textarea{min-height:90px}
+.compose select{font:500 .8rem var(--sans);border:1.5px solid transparent;border-radius:999px;padding:6px 10px;background:rgba(255,255,255,.8);color:var(--ink);max-width:240px}
+.ring{--p:0;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--green) calc(var(--p)*1%),rgba(30,58,43,.1) 0);display:grid;place-items:center;flex:none}
+.ring b{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:.8rem}
+.confirm{display:none;gap:6px;align-items:center;font-size:.8rem}.confirm.show{display:inline-flex}
+.empty{text-align:center;padding:26px 16px;color:var(--ink2);column-span:all}.empty b{display:block;color:var(--ink);font:600 1.15rem var(--serif);margin:6px 0 4px}
+.listrow{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px dashed rgba(30,58,43,.12)}.listrow:first-of-type{border-top:0}
+.listrow a{text-decoration:none;font-weight:500;font-size:.92rem;line-height:1.3}.listrow a:hover{color:var(--green)}
+.section{display:none;animation:fade .25s}.section.on{display:block}@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+#toast{position:fixed;right:24px;bottom:24px;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:600;font-size:.9rem;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;z-index:80}
+#toast.show{opacity:1;transform:none}
+footer{color:var(--ink2);font-size:.8rem;text-align:center;padding:10px 0 30px}
+@media(max-width:1250px){.masonry{column-count:2}}
+@media(max-width:1100px){main{padding-top:50px}}
+@media(max-width:760px){main{padding:0 16px 30px}.masonry{column-count:1}.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:2rem}.hero .deco{display:none}}
+</style></head><body>
+<main>
+<div class="hero">
+ <svg class="deco" viewBox="0 0 230 150" aria-hidden="true"><path d="M10 6c50 10 110 8 210-2" stroke="#b9d4bd" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <g fill="#9fcca9"><path d="M40 9c-6 14-2 26 8 32 6-12 2-24-8-32z"/><path d="M78 10c-10 12-10 26-2 34 10-10 10-22 2-34z"/><path d="M118 9c-8 14-6 28 4 34 8-12 6-24-4-34z"/><path d="M160 8c-10 12-10 26-2 34 10-10 10-22 2-34z"/><path d="M198 6c-8 14-6 26 4 32 8-12 6-24-4-32z"/></g>
+  <g fill="#7fb98d"><path d="M58 9c-4 18 2 34 14 42 4-16-2-32-14-42z"/><path d="M138 8c-4 18 2 34 14 42 4-16-2-32-14-42z"/><path d="M98 10c-2 22 6 40 18 50 2-20-6-38-18-50z"/><path d="M180 7c-2 18 4 32 14 40 2-16-4-30-14-40z"/></g></svg>
+ <div><span class="kicker">🌿 Mon espace</span><h1 id="title"></h1><p class="lead" id="lead"></p></div>
+ <div class="tools"><label class="find"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5e6f64" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+  <input id="find" placeholder="Chercher dans mon espace…" autocomplete="off"><kbd>/</kbd></label>
+  <a class="btn ghost small" href="/api/export/backup.json" download="scilit_espace.json" title="Tout l'espace en un fichier JSON">Sauvegarde ⤓</a></div>
+</div>
+
+<!-- tableau de bord -->
+<section class="section" id="s-home">
+ <div class="stats">
+  <div class="stat c-butter" data-go="library" data-status="to_read"><b id="k-toread">0</b><span>à lire</span></div>
+  <div class="stat c-blush" data-go="library" data-status="reading"><b id="k-reading">0</b><span>en cours</span></div>
+  <div class="stat c-mint" data-go="library" data-status="read"><b id="k-read">0</b><span>lus</span></div>
+  <div class="stat c-mist" data-go="history"><b id="k-reviews">0</b><span>revues enregistrées</span></div>
+ </div>
+ <div class="masonry" id="home"></div>
+</section>
+
+<section class="section" id="s-history"><div class="masonry" id="history"></div></section>
+
+<section class="section" id="s-library">
+ <div class="filters">
+  <div class="seg" id="f-status"><button data-s="" class="on">Tous</button><button data-s="to_read" class="to_read">À lire</button><button data-s="reading" class="reading">En cours</button><button data-s="read" class="read">Lus</button></div>
+  <button class="btn small ghost" id="f-star">☆ Favoris</button><span id="f-tag"></span><span class="sp"></span>
+  <button class="btn ghost small" onclick="bibtex()">Copier le BibTeX ⤓</button></div>
+ <pre id="bib" style="display:none;white-space:pre-wrap;font-size:.8rem;background:#fff;border:1px solid var(--line);padding:14px;border-radius:16px;margin-bottom:16px"></pre>
+ <div class="masonry" id="library"></div>
+</section>
+
+<section class="section" id="s-notes">
+ <div class="filters"><span class="meta" id="n-filter"></span><span class="sp"></span><a class="btn ghost small" href="/api/export/notes.md">Exporter en Markdown ⤓</a></div>
+ <div class="masonry" id="notes"></div>
+</section>
+<footer>🌱 Données gardées sur cet ordinateur · data/user/scilit_user.db</footer>
+</main>
+<div id="toast"></div>
+
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const jsq=s=>esc(s).replace(/'/g,"\\'");
+const api=async(url,method='GET',body)=>{const r=await fetch(url,{method,headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined});
+ const d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.detail||r.statusText);return d};
+const ST={to_read:'À lire',reading:'En cours',read:'Lu'};
+const COLORS=['c-mint','c-butter','c-blush','c-mist','c-lilac','c-sage'];
+const color=k=>COLORS[[...String(k)].reduce((a,c)=>a+c.charCodeAt(0),0)%COLORS.length];     // stable colour per item
+const F={q:'',status:'',star:false,tag:'',review:null,paper:null};
+let TAB='home',timer,LIB=[];
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2200)}
+function ago(ts){const s=Date.now()/1000-ts;if(s<60)return"à l'instant";if(s<3600)return'il y a '+Math.floor(s/60)+' min';if(s<86400)return'il y a '+Math.floor(s/3600)+' h';
+ if(s<7*86400)return'il y a '+Math.floor(s/86400)+' j';return new Date(ts*1000).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric'})}
+const tagChips=t=>(t||'').split(',').filter(Boolean).map(x=>`<span class="chip click" onclick="byTag('${jsq(x)}')">#${esc(x)}</span>`).join('');
+function autosave(el,fn){clearTimeout(el._t);el._t=setTimeout(async()=>{await fn();const s=el.parentElement.querySelector('.saved');if(s){s.classList.add('show');setTimeout(()=>s.classList.remove('show'),1200)}},600)}
+
+// --- little plants (empty states and the reading plant) ---
+function plant(stage,w=120){const L=['#a9d6b2','#8cc59a','#7fb98d','#6fae7f'];
+ const leaves=[
+  '<ellipse cx="60" cy="74" rx="5" ry="3" fill="#8b6b4a"/>',
+  '<path d="M60 78V62" stroke="#4f8d5f" stroke-width="3" stroke-linecap="round"/><path d="M60 64c-8-2-13 2-14 8 8 1 13-2 14-8z" fill="'+L[0]+'"/><path d="M60 62c7-5 13-3 15 2-6 5-12 4-15-2z" fill="'+L[1]+'"/>',
+  '<path d="M60 78V46" stroke="#4f8d5f" stroke-width="3" stroke-linecap="round"/><path d="M60 66c-10-3-17 2-18 9 10 2 16-2 18-9z" fill="'+L[0]+'"/><path d="M60 58c9-6 17-4 19 2-8 6-15 5-19-2z" fill="'+L[1]+'"/><path d="M60 48c-8-6-15-4-17 1 7 6 14 5 17-1z" fill="'+L[2]+'"/>',
+  '<path d="M60 78V30" stroke="#4f8d5f" stroke-width="3" stroke-linecap="round"/><path d="M60 68c-12-3-19 2-20 10 11 2 18-2 20-10z" fill="'+L[0]+'"/><path d="M60 58c10-7 19-5 22 2-9 7-17 6-22-2z" fill="'+L[1]+'"/><path d="M60 46c-10-7-18-5-20 1 8 7 16 6 20-1z" fill="'+L[2]+'"/><path d="M60 36c8-8 16-7 19-1-7 7-14 7-19 1z" fill="'+L[3]+'"/><path d="M60 30c-4-9 0-15 6-17 2 8 0 13-6 17z" fill="'+L[1]+'"/>',
+ ];
+ const flowers=stage>=4?'<circle cx="80" cy="34" r="5" fill="#f2a7b8"/><circle cx="80" cy="34" r="2" fill="#f6d36b"/><circle cx="41" cy="45" r="4.5" fill="#f2a7b8"/><circle cx="41" cy="45" r="1.8" fill="#f6d36b"/><circle cx="66" cy="13" r="4" fill="#f2a7b8"/><circle cx="66" cy="13" r="1.6" fill="#f6d36b"/>':'';
+ return `<svg width="${w}" height="${w}" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="114" rx="34" ry="4" fill="rgba(30,58,43,.08)"/>${leaves[Math.min(stage,3)]}${flowers}
+  <path d="M40 80h40l-5 32H45z" fill="#e7a785"/><rect x="37" y="76" width="46" height="8" rx="4" fill="#d8906d"/></svg>`}
+const empty=(t,m,stage=1)=>`<div class="empty pin">${plant(stage,90)}<b>${t}</b>${m}</div>`;
+
+// --- navigation ---
+const TITLES={home:['Vos recherches, <em>au même endroit</em>','Ce qui est à lire, vos revues, vos idées. Tout est gardé sur cet ordinateur.'],
+ history:['<em>Historique</em> des revues','Chaque revue générée est enregistrée ici. Ouvrez-la pour la relire sans attendre.'],
+ library:['Ma <em>bibliothèque</em>','Les articles sauvegardés : à lire, en cours, lus. Avec vos notes et vos étiquettes.'],
+ notes:['Mes <em>notes</em>','Vos idées et les phrases vérifiées que vous avez gardées, reliées à leurs sources.']};
+function show(t,push=true){TAB=t;document.querySelectorAll('.section').forEach(s=>s.classList.toggle('on',s.id==='s-'+t));
+ $('title').innerHTML=TITLES[t][0];$('lead').textContent=TITLES[t][1];
+ if(push&&location.hash!=='#'+t)location.hash=t;else load()}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(TITLES[h]&&h!==TAB)show(h,false);else if(TITLES[h])load()});
+document.querySelectorAll('.stat').forEach(k=>k.onclick=()=>{if(k.dataset.status){F.status=k.dataset.status;segSync()}show(k.dataset.go)});
+$('find').oninput=e=>{clearTimeout(timer);timer=setTimeout(()=>{F.q=e.target.value.trim();if(TAB==='home'&&F.q)show('library');else load()},250)};
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();$('find').focus()}});
+async function load(){const o=await api('/api/overview');window.SIDE&&SIDE.refresh();
+ $('k-toread').textContent=o.to_read;$('k-reading').textContent=o.reading;$('k-read').textContent=o.read;$('k-reviews').textContent=o.reviews;
+ if(TAB==='home')home(o);else if(TAB==='history')loadHistory();else if(TAB==='library')loadLibrary();else loadNotes()}
+
+// --- tableau de bord ---
+async function home(o){const s=await api('/api/searches');
+ const stage=o.read===0?(o.papers?1:0):o.read<3?2:o.read<6?3:4;
+ const msg=['Sauvegardez un premier article pour planter la graine.','Marquez un article comme lu pour la faire pousser.','Elle pousse ! Continuez votre lecture.','Belle plante. Encore quelques lectures pour les fleurs.','En fleurs : bravo pour toutes ces lectures !'][stage];
+ const pins=[];
+ pins.push(`<div class="pin c-mint" style="text-align:center"><h2 style="justify-content:center">Votre plante de lecture</h2>${plant(stage,150)}
+  <p style="font-weight:600;margin-top:4px">${o.read} lu${o.read>1?'s':''} · ${o.to_read+o.reading} à lire</p><p class="meta">${msg}</p></div>`);
+ pins.push(`<div class="pin c-butter"><h2>✏️ Une idée ?</h2><div class="compose"><textarea id="quick" placeholder="Ex. : comparer LoRA et QLoRA sur des données arabes…"></textarea>
+  <div class="row"><input class="in tags" id="quick-tags" placeholder="étiquettes : thèse, idée"><button class="btn primary small" onclick="quickNote()">Ajouter</button></div></div></div>`);
+ pins.push(`<div class="pin"><h2>📖 Continuer la lecture</h2>${o.continue.length?o.continue.map(p=>`<div class="listrow"><div style="flex:1"><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a>
+   <div class="row" style="margin-top:6px">${seg(p)}</div></div></div>`).join(''):'<p class="meta">Rien à lire pour l\'instant. Sauvegardez des articles avec ☆ dans l\'outil.</p>'}</div>`);
+ pins.push(`<div class="pin c-mist"><h2>🕘 Revues récentes</h2>${o.recent_reviews.length?o.recent_reviews.map(r=>`<div class="listrow">${ring(r)}<div style="flex:1"><a href="/?review=${r.id}">${esc(r.question)}</a><div class="meta">${ago(r.created)}</div></div></div>`).join(''):'<p class="meta">Générez une revue vérifiée : elle arrive ici automatiquement.</p>'}</div>`);
+ pins.push(`<div class="pin c-blush"><h2>🔎 Recherches récentes</h2><div class="row">${s.length?s.map(x=>`<a class="chip click" href="/?q=${encodeURIComponent(x.question)}&run=search" title="${ago(x.created)} · relancer">${esc(x.question)}</a>`).join(''):'<span class="meta">Vos recherches apparaîtront ici.</span>'}</div></div>`);
+ pins.push(`<div class="pin c-lilac"><h2>🏷️ Étiquettes</h2><div class="row">${o.tags.length?o.tags.map(t=>`<span class="chip click" onclick="byTag('${jsq(t)}')">#${esc(t)}</span>`).join(''):'<span class="meta">Ajoutez des étiquettes (thèse, méthode…) aux articles et aux notes pour les regrouper.</span>'}</div></div>`);
+ pins.push(`<div class="pin c-sage"><h2>📝 Notes</h2><p style="font:600 2rem var(--serif)">${o.notes}</p><p class="meta">Astuce : dans une revue, cliquez sur 📌 à côté d'une phrase vérifiée pour la garder ici.</p><div class="row"><a class="btn soft small" href="#notes">Voir mes notes →</a></div></div>`);
+ $('home').innerHTML=pins.join('')}
+const ring=r=>{const p=r.n_sentences?Math.round(100*r.n_verified/r.n_sentences):0;return `<div class="ring" style="--p:${p}" title="${r.n_verified}/${r.n_sentences} phrases vérifiées"><b>${p}%</b></div>`};
+async function quickNote(){const body=$('quick').value.trim();if(!body)return $('quick').focus();
+ await api('/api/notes','POST',{body,tags:$('quick-tags').value});toast('Note ajoutée 🌱');load()}
+
+// --- historique ---
+async function loadHistory(){const h=await api('/api/history?q='+encodeURIComponent(F.q));
+ $('history').innerHTML=h.length?h.map(r=>`<div class="pin ${color(r.question)}" id="r${r.id}">
+  <div class="top"><div style="display:flex;gap:14px;align-items:center">${ring(r)}<h3>${esc(r.question)}</h3></div>
+   <button class="star ${r.starred?'on':''}" title="Épingler en haut" onclick="patchReview(${r.id},{starred:${!r.starred}})">★</button></div>
+  <div class="meta" style="margin-top:8px">${ago(r.created)} · ${r.n_papers??'?'} articles lus${r.mode==='bronze'?' · mode Bronze':''}${r.n_notes?' · '+r.n_notes+' note'+(r.n_notes>1?'s':''):''}</div>
+  <div class="row"><input class="in tags" value="${esc(r.tags)}" placeholder="étiquettes" onchange="patchReview(${r.id},{tags:this.value})">${tagChips(r.tags)}</div>
+  <div class="row"><a class="btn primary small" href="/?review=${r.id}">Ouvrir la revue</a>${r.n_notes?`<button class="btn soft small" onclick="notesOf(${r.id},'${jsq(r.question)}')">Notes</button>`:''}
+   <span class="sp"></span><button class="btn small danger" onclick="ask(this)">Supprimer</button><span class="confirm">Supprimer ? <button class="btn small danger" onclick="delReview(${r.id})">Oui</button><button class="btn small">Non</button></span></div></div>`).join('')
+  :empty(F.q?'Aucun résultat':'Aucune revue pour l\'instant',F.q?'Essayez un autre mot.':'Dans l\'outil, cliquez sur « Générer une revue vérifiée » : elle sera gardée ici.')}
+async function patchReview(id,b){await api('/api/history/'+id,'PATCH',b);if(b.tags!==undefined)toast('Étiquettes enregistrées');loadHistory()}
+async function delReview(id){await api('/api/history/'+id,'DELETE');toast('Revue supprimée (ses notes sont gardées)');load()}
+function notesOf(id,q){F.review={id,q};F.paper=null;show('notes')}
+function ask(b){const c=b.parentElement.querySelector('.confirm');b.style.display='none';c.classList.add('show');c._b=b}
+document.addEventListener('click',e=>{if(e.target.closest('.confirm')&&e.target.textContent==='Non'){const c=e.target.closest('.confirm');c.classList.remove('show');c._b.style.display=''}});
+
+// --- bibliothèque ---
+function seg(p){return `<div class="seg">${Object.keys(ST).map(s=>`<button class="${s} ${p.status===s?'on':''}" onclick="setStatus('${jsq(p.paper_id)}','${s}')">${ST[s]}</button>`).join('')}</div>`}
+function segSync(){document.querySelectorAll('#f-status button').forEach(b=>b.classList.toggle('on',b.dataset.s===F.status))}
+$('f-status').onclick=e=>{const b=e.target.closest('button');if(!b)return;F.status=b.dataset.s;segSync();loadLibrary()};
+$('f-star').onclick=()=>{F.star=!F.star;$('f-star').textContent=(F.star?'★':'☆')+' Favoris';$('f-star').classList.toggle('primary',F.star);loadLibrary()};
+function byTag(t){F.tag=t;show(TAB==='notes'?'notes':'library')}
+function clearTag(){F.tag='';load()}
+async function loadLibrary(){LIB=await api('/api/library?'+new URLSearchParams({q:F.q,status:F.status,tag:F.tag,starred:F.star}));
+ $('f-tag').innerHTML=F.tag?`<span class="chip">#${esc(F.tag)} <a href="#" onclick="clearTag();return false" style="text-decoration:none">✕</a></span>`:'';
+ const any=F.q||F.status||F.tag||F.star,au=a=>{const l=a.split(', ');return l.slice(0,3).join(', ')+(l.length>3?' et al.':'')};
+ $('library').innerHTML=LIB.length?LIB.map(p=>`<div class="pin">
+  <div class="band ${p.status}"></div>
+  <div class="top"><h3><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)} ↗</a></h3>
+   <button class="star ${p.starred?'on':''}" title="Favori" onclick="patchPaper('${jsq(p.paper_id)}',{starred:${!p.starred}},true)">★</button></div>
+  <div class="meta">${esc(au(p.authors))} · ${p.year||''}${p.venue?' · '+esc(p.venue):''}</div>
+  ${p.source?`<div class="meta">🔎 trouvé via « ${esc(p.source)} »</div>`:''}
+  <div class="row">${seg(p)}</div>
+  <div style="margin-top:10px"><textarea rows="2" placeholder="Ce que je retiens de cet article…" oninput="autosave(this,()=>patchPaper('${jsq(p.paper_id)}',{note:this.value}))">${esc(p.note)}</textarea><span class="saved">Enregistré ✓</span></div>
+  <div class="row"><input class="in tags" value="${esc(p.tags)}" placeholder="étiquettes" onchange="patchPaper('${jsq(p.paper_id)}',{tags:this.value},true)">${tagChips(p.tags)}</div>
+  <div class="row"><button class="btn soft small" onclick="F.paper={id:'${jsq(p.paper_id)}',t:'${jsq(p.title)}'};F.review=null;show('notes')">Notes liées</button>
+   <span class="sp"></span><button class="btn small danger" onclick="ask(this)">Retirer</button><span class="confirm">Retirer ? <button class="btn small danger" onclick="delPaper('${jsq(p.paper_id)}')">Oui</button><button class="btn small">Non</button></span></div></div>`).join('')
+  :empty(any?'Aucun article ne correspond':'Bibliothèque vide',any?'Changez les filtres.':'Dans l\'outil, cliquez sur ☆ Sauvegarder à côté d\'un article.',0)}
+async function patchPaper(id,body,reload){await api('/api/library/'+encodeURIComponent(id),'PATCH',body);if(reload){if(body.tags!==undefined)toast('Étiquettes enregistrées');load()}}
+async function setStatus(id,s){await patchPaper(id,{status:s});toast(s==='read'?'Lu ! Votre plante pousse 🌱':'Statut : '+ST[s]);load()}
+async function delPaper(id){await api('/api/library/'+encodeURIComponent(id),'DELETE');toast('Article retiré');load()}
+async function bibtex(){if(!LIB.length)return toast('Aucun article à exporter');const t=await (await fetch('/bibtex?ids='+LIB.map(p=>p.paper_id).join(','))).text();
+ const b=$('bib');b.style.display='block';b.textContent=t;navigator.clipboard?.writeText(t).then(()=>toast('BibTeX copié ('+LIB.length+' articles)'),()=>toast('BibTeX affiché ci-dessous'))}
+
+// --- notes ---
+async function loadNotes(){const [n,p,h]=await Promise.all([api('/api/notes?'+new URLSearchParams({q:F.tag||F.q,...(F.review?{review_id:F.review.id}:{}),...(F.paper?{paper_id:F.paper.id}:{})})),api('/api/library'),api('/api/history')]);
+ const f=F.review?'revue « '+esc(F.review.q)+' »':F.paper?'article « '+esc(F.paper.t)+' »':F.tag?'#'+esc(F.tag):F.q?'« '+esc(F.q)+' »':'';
+ $('n-filter').innerHTML=f?`Notes de : <b>${f}</b> · <a href="#" onclick="F.review=F.paper=null;F.tag='';loadNotes();return false">tout voir</a>`:n.length+' note'+(n.length>1?'s':'');
+ const opt=(v,t,sel)=>`<option value="${esc(v)}" ${sel?'selected':''}>${esc(t.slice(0,60))}</option>`;
+ const compose=`<div class="pin c-butter compose"><h2>✏️ Nouvelle note</h2><textarea id="n-body" placeholder="Une idée, une question, un plan…"></textarea>
+  <div class="row"><select id="n-paper"><option value="">Article (facultatif)</option>${p.map(x=>opt(x.paper_id,x.title,F.paper&&F.paper.id===x.paper_id)).join('')}</select>
+  <select id="n-review"><option value="">Revue (facultatif)</option>${h.map(x=>opt(x.id,x.question,F.review&&F.review.id===x.id)).join('')}</select></div>
+  <div class="row"><input class="in tags" id="n-tags" placeholder="étiquettes"><button class="btn primary small" onclick="addNote()">Ajouter</button></div></div>`;
+ $('notes').innerHTML=compose+(n.length?n.map(x=>`<div class="pin ${color('n'+x.id)}">
+  ${x.quote?`<blockquote><span class="vb">✓ vérifiée</span>${esc(x.quote)}</blockquote>`:''}
+  <textarea rows="${Math.max(2,Math.min(9,x.body.split('\n').length+1))}" placeholder="Votre commentaire…" oninput="autosave(this,()=>api('/api/notes/${x.id}','PATCH',{body:this.value}))">${esc(x.body)}</textarea><span class="saved">Enregistré ✓</span>
+  <div class="meta" style="margin-top:6px">${ago(x.created)}${x.review_question?` · <a href="/?review=${x.review_id}">${esc(x.review_question)}</a>`:''}${x.paper_title?'<br>📄 '+esc(x.paper_title):''}</div>
+  <div class="row"><input class="in tags" value="${esc(x.tags)}" placeholder="étiquettes" onchange="api('/api/notes/${x.id}','PATCH',{tags:this.value}).then(()=>{toast('Étiquettes enregistrées');loadNotes()})">${tagChips(x.tags)}</div>
+  <div class="row"><span class="sp"></span><button class="btn small danger" onclick="ask(this)">Supprimer</button><span class="confirm">Supprimer ? <button class="btn small danger" onclick="delNote(${x.id})">Oui</button><button class="btn small">Non</button></span></div></div>`).join('')
+  :empty(f?'Aucune note ici':'Pas encore de notes','Écrivez ci-dessus, ou cliquez sur 📌 à côté d\'une phrase vérifiée dans une revue.'))}
+async function addNote(){const body=$('n-body').value.trim();if(!body)return $('n-body').focus();
+ await api('/api/notes','POST',{body,tags:$('n-tags').value,paper_id:$('n-paper').value||null,review_id:+$('n-review').value||null});toast('Note ajoutée 🌱');load()}
+async function delNote(id){await api('/api/notes/'+id,'DELETE');toast('Note supprimée');load()}
+
+const start=location.hash.slice(1);show(TITLES[start]?start:'home',false);
+</script>
+<script src="/shell.js"></script>
+</body></html>

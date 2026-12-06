@@ -7,6 +7,8 @@ Part 13: FastAPI app over the pipeline (the same code that produced the evaluati
   POST /review        {query, mode: full|bronze} -> answer + verification + table
                       bronze = classical components only (BM25, rules, templates), with every step traced
   GET  /bibtex?ids=   BibTeX for paper IDs (comma-separated)
+  GET  /espace        "Mon espace": history, saved papers, notes (routes in api/library.py, under /api)
+  GET  /ready         true once the search models are loaded (they load in the background at startup)
   GET  /docs          automatic API documentation
 
 Usage: uvicorn scilit.api.main:app --port 8000   then open http://127.0.0.1:8000
@@ -14,13 +16,16 @@ Usage: uvicorn scilit.api.main:app --port 8000   then open http://127.0.0.1:8000
 from __future__ import annotations
 
 import re
+import threading
 import time
 from pathlib import Path
 
-from fastapi import FastAPI, Query
-from fastapi.responses import HTMLResponse, PlainTextResponse
+import requests
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse
 from pydantic import BaseModel
 
+from scilit.api import library as LIB
 from scilit.corpus.arxiv_meta import surname
 from scilit.generation import review as R
 from scilit.generation.table import articles
@@ -30,6 +35,22 @@ from scilit.extraction import roles as _rules               # noqa: F401  reques
 
 app = FastAPI(title="SciLit", description="Verified literature-review assistant")
 searcher = Searcher()
+app.include_router(LIB.router)
+READY = threading.Event()
+
+
+def _warm_up():
+    """Load the search models once in the background at startup, so the first search does not pay for it.
+    Requests wait for this (the models are not loaded twice); an error is left to the first real search."""
+    try:
+        searcher.search("low-resource fine-tuning", k=1)
+    except Exception:
+        pass
+    finally:
+        READY.set()
+
+
+threading.Thread(target=_warm_up, daemon=True).start()
 
 
 class ReviewRequest(BaseModel):
@@ -43,17 +64,51 @@ def ui():
     return (Path(__file__).parent / "ui.html").read_text(encoding="utf-8")
 
 
+@app.get("/shell.js", include_in_schema=False)
+def shell():
+    return FileResponse(Path(__file__).parent / "shell.js", media_type="text/javascript")
+
+
+@app.get("/ready")
+def ready():
+    """True once the search models are loaded (the side bar shows it)."""
+    return {"ready": READY.is_set()}
+
+
+@app.get("/espace", response_class=HTMLResponse, include_in_schema=False)
+def espace():
+    return (Path(__file__).parent / "espace.html").read_text(encoding="utf-8")
+
+
 @app.get("/search")
 def search(q: str, k: int = 10):
+    READY.wait()
     t = time.time()
     res = searcher.search(q, k=k)
+    LIB.save_search(q, list(dict.fromkeys(r["paper_id"] for r in res)))
     return {"query": q, "results": res, "latency_s": round(time.time() - t, 2)}
 
 
 @app.post("/review")
 def review(req: ReviewRequest):
-    """Same function as the command line: evidence passages -> plan -> sentences -> verification."""
-    return R.run_review(req.query, searcher, req.generator, bronze=req.mode == "bronze")
+    """Same function as the command line: evidence passages -> plan -> sentences -> verification.
+    Errors are returned with a message the page shows as is (French: the interface language)."""
+    if not req.query.strip():
+        raise HTTPException(422, "La question est vide.")
+    if req.mode not in ("full", "bronze"):
+        raise HTTPException(422, "mode doit être 'full' ou 'bronze'.")
+    READY.wait()
+    try:
+        result = R.run_review(req.query, searcher, req.generator, bronze=req.mode == "bronze")
+        result["history_id"] = LIB.save_review(req.query, req.mode, result)     # saved in "Mon espace"
+        return result
+    except requests.ConnectionError:
+        raise HTTPException(503, "Ollama ne répond pas : lancez « ollama serve » (mode complet uniquement ; "
+                                 "le mode Bronze n'en a pas besoin).")
+    except requests.HTTPError as e:
+        raise HTTPException(503, f"Erreur d'Ollama ({e}). Le modèle est-il installé ? « ollama pull qwen2.5:7b »")
+    except FileNotFoundError as e:
+        raise HTTPException(500, f"Fichier manquant : {e.filename}. Voir le README, section Données.")
 
 
 @app.get("/bibtex", response_class=PlainTextResponse)
